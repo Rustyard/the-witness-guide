@@ -1,0 +1,715 @@
+﻿区域,项目,英文对照,ID,类别,解题或定位数据,状态验证,游戏接受路线
+丛林,丛林入口录音左侧,Jungle Entrance Audio Log Left,0x3C0F4,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+丛林,丛林入口录音右侧,Jungle Entrance Audio Log Right,0x3C100,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+丛林,丛林近侧激光录音,Jungle Near Laser Audio Log,0x3C102,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+丛林,丛林岸边录音,Jungle Shore Audio Log,0x3C10D,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+丛林,丛林竹林逆时针环境谜题,Jungle Bamboo CCW EP,0x035CB,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+丛林,丛林竹林顺时针环境谜题,Jungle Bamboo CW EP,0x035CF,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+丛林,丛林长拱门苔藓环境谜题,Jungle Long Arch Moss EP,0x03ABC,环境谜题,场景路线和视点条件标记中心,隔离老存档逐项可读,未逐题实测
+丛林,丛林直线左侧苔藓环境谜题,Jungle Straight Left Moss EP,0x03ABE,环境谜题,场景路线和视点条件标记中心,隔离老存档逐项可读,未逐题实测
+丛林,丛林升降墙苔藓环境谜题,Jungle Pop-up Wall Moss EP,0x03AC0,环境谜题,场景路线和视点条件标记中心,隔离老存档逐项可读,未逐题实测
+丛林,丛林短拱门苔藓环境谜题,Jungle Short Arch Moss EP,0x03AC4,环境谜题,场景路线和视点条件标记中心,隔离老存档逐项可读,未逐题实测
+丛林,丛林绿色树叶苔藓环境谜题,Jungle Green Leaf Moss EP,0x03AC5,环境谜题,场景路线和视点条件标记中心,隔离老存档逐项可读,未逐题实测
+丛林,丛林入口环境谜题,Jungle Entrance EP,0x289F4,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+丛林,丛林树光环环境谜题,Jungle Tree Halo EP,0x289F5,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+丛林,丛林升降墙1,Jungle Popup Wall 1,0x0026D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林升降墙2,Jungle Popup Wall 2,0x0026E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林升降墙3,Jungle Popup Wall 3,0x0026F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林第一排1,Jungle First Row 1,0x002C4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林第一排3,Jungle First Row 3,0x002C6,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林第二排4,Jungle Second Row 4,0x002C7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林第二排1,Jungle Second Row 1,0x0070E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林第二排2,Jungle Second Row 2,0x0070F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林第一排2,Jungle First Row 2,0x00767,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林第二排3,Jungle Second Row 3,0x0087D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林升降墙4,Jungle Popup Wall 4,0x00C3F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林升降墙5,Jungle Popup Wall 5,0x00C41,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林升降墙6,Jungle Popup Wall 6,0x014B2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林密室题板,Jungle Vault Panel,0x15ADD,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林修道院花园捷径题板,Jungle Monastery Garden Shortcut Panel,0x17CAA,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+丛林,丛林散落题板,Jungle Discard,0x17F9B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+修道院,修道院西侧百叶窗录音,Monastery West Shutters Audio Log,0x3C106,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+修道院,修道院外墙左侧近侧环境谜题,Monastery Facade Left Near EP,0x006E5,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+修道院,修道院外墙左侧远侧短环境谜题,Monastery Facade Left Far Short EP,0x006E6,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+修道院,修道院外墙左侧远侧长环境谜题,Monastery Facade Left Far Long EP,0x006E7,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+修道院,修道院左侧百叶窗环境谜题,Monastery Left Shutter EP,0x034A7,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+修道院,修道院中间百叶窗环境谜题,Monastery Middle Shutter EP,0x034AD,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+修道院,修道院右侧百叶窗环境谜题,Monastery Right Shutter EP,0x034AF,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+修道院,修道院花园左侧环境谜题,Monastery Garden Left EP,0x03BE2,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+修道院,修道院花园右侧环境谜题,Monastery Garden Right EP,0x03BE3,环境谜题,场景路线和视点条件标记中心,隔离老存档逐项可读,未逐题实测
+修道院,修道院外墙右侧近侧环境谜题,Monastery Facade Right Near EP,0x03DAB,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+修道院,修道院外墙左侧台阶环境谜题,Monastery Facade Left Stairs EP,0x03DAC,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+修道院,修道院外墙右侧台阶环境谜题,Monastery Facade Right Stairs EP,0x03DAD,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+修道院,修道院草地台阶环境谜题,Monastery Grass Stairs EP,0x03E01,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+修道院,修道院墙环境谜题,Monastery Wall EP,0x0A409,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+修道院,修道院方尖碑,Monastery Obelisk,0x00263,方尖碑,世界坐标,由所属环境谜题汇总，隔离老存档 6/6,未逐题实测
+修道院,修道院外侧3,Monastery Outside 3,0x00037,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+修道院,修道院外侧2,Monastery Outside 2,0x00038,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+修道院,修道院外侧1,Monastery Outside 1,0x00290,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+修道院,修道院入口左侧,Monastery Entry Left,0x00B10,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+修道院,修道院入口右侧,Monastery Entry Right,0x00C92,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+修道院,修道院百叶窗控制板,Monastery Shutters Control,0x09D9B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+修道院,修道院内部4,Monastery Inside 4,0x193A6,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+修道院,修道院内部1,Monastery Inside 1,0x193A7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+修道院,修道院内部2,Monastery Inside 2,0x193AA,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+修道院,修道院内部3,Monastery Inside 3,0x193AB,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+南部半岛,南部半岛录音,Southern Peninsula Audio Log,0x33B36,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+城堡,城堡正面墙录音,Keep Front Wall Audio Log,0x0074F,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+城堡,城堡压力地板1王座录音,Keep Pressure Plates 1 Throne Audio Log,0x012C7,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+城堡,城堡压力地板1吉他放大器录音,Keep Pressure Plates 1 Guitar Amp Audio Log,0x3C10B,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+城堡,城堡压力地板3走廊录音,Keep Pressure Plates 3 Corridor Audio Log,0x3C10E,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+城堡,城堡压力地板4右出口环境谜题,Keep Pressure Plates 4 Right Exit EP,0x018B6,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+城堡,城堡压力地板1环境谜题,Keep Pressure Plates 1 EP,0x033BE,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+城堡,城堡压力地板2环境谜题,Keep Pressure Plates 2 EP,0x033BF,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+城堡,城堡压力地板3环境谜题,Keep Pressure Plates 3 EP,0x033DD,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+城堡,城堡压力地板4左出口环境谜题,Keep Pressure Plates 4 Left Exit EP,0x033E5,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+城堡,城堡红色花坛环境谜题,Keep Red Flowers EP,0x03E77,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+城堡,城堡紫色花坛环境谜题,Keep Purple Flowers EP,0x03E7C,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+城堡,城堡小径环境谜题,Keep Path EP,0x28AE9,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+城堡,城堡树篱环境谜题,Keep Hedges EP,0x3348F,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+城堡,城堡树篱迷宫1,Keep Hedge Maze 1,0x00139,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+城堡,城堡树篱迷宫2,Keep Hedge Maze 2,0x019DC,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+城堡,城堡树篱迷宫3,Keep Hedge Maze 3,0x019E7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+城堡,城堡树篱迷宫4,Keep Hedge Maze 4,0x01A0F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+城堡,城堡压力地板2,Keep Pressure Plates 2,0x01BE9,面板,压力地板行走路线,隔离老存档逐项可读,未逐题实测
+城堡,城堡压力地板3,Keep Pressure Plates 3,0x01CD3,面板,压力地板行走路线,隔离老存档逐项可读,未逐题实测
+城堡,城堡压力地板4,Keep Pressure Plates 4,0x01D3F,面板,压力地板行走路线,隔离老存档逐项可读,未逐题实测
+城堡,城堡激光题板压力地板,Keep Laser Panel Pressure Plates,0x03317,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+城堡,城堡压力地板1,Keep Pressure Plates 1,0x033EA,面板,压力地板行走路线,隔离老存档逐项可读,未逐题实测
+城堡,城堡激光题板树篱,Keep Laser Panel Hedges,0x0360E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+城堡,城堡散落题板,Keep Discard,0x17D27,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛左侧组录音,Symmetry Island Left Set Audio Log,0x33B37,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛上层录音,Symmetry Island Upper Audio Log,0x3C109,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛玻璃工坊黑色线倒影环境谜题,Symmetry Island Glass Factory Black Line Reflection EP,0x0332B,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛玻璃工坊黑色线环境谜题,Symmetry Island Glass Factory Black Line EP,0x03367,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛右侧1,Symmetry Island Right 1,0x00022,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛右侧2,Symmetry Island Right 2,0x00023,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛右侧3,Symmetry Island Right 3,0x00024,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛右侧4,Symmetry Island Right 4,0x00025,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛右侧5,Symmetry Island Right 5,0x00026,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛左侧1,Symmetry Island Left 1,0x00065,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛左侧2,Symmetry Island Left 2,0x0006D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛左侧4,Symmetry Island Left 4,0x0006F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛左侧5,Symmetry Island Left 5,0x00070,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛左侧6,Symmetry Island Left 6,0x00071,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛左侧3,Symmetry Island Left 3,0x00072,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛后侧4,Symmetry Island Back 4,0x00073,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛后侧3,Symmetry Island Back 3,0x00075,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛左侧7,Symmetry Island Left 7,0x00076,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛后侧5,Symmetry Island Back 5,0x00077,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛后侧6,Symmetry Island Back 6,0x00079,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛后侧1,Symmetry Island Back 1,0x0007C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛后侧2,Symmetry Island Back 2,0x0007E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛下层题板,Symmetry Island Lower Panel,0x000B0,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛景物轮廓2,Symmetry Island Scenery Outlines 2,0x003E8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛景物轮廓1,Symmetry Island Scenery Outlines 1,0x009B8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛景物轮廓3,Symmetry Island Scenery Outlines 3,0x00A15,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛激光黄色1,Symmetry Island Laser Yellow 1,0x00A52,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛激光黄色2,Symmetry Island Laser Yellow 2,0x00A57,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛激光黄色3,Symmetry Island Laser Yellow 3,0x00A5B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛激光蓝色1,Symmetry Island Laser Blue 1,0x00A61,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛激光蓝色2,Symmetry Island Laser Blue 2,0x00A64,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛激光蓝色3,Symmetry Island Laser Blue 3,0x00A68,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛景物轮廓4,Symmetry Island Scenery Outlines 4,0x00B53,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛景物轮廓5,Symmetry Island Scenery Outlines 5,0x00B8D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+对称岛,对称岛上层题板,Symmetry Island Upper Panel,0x1C349,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇方尖碑录音,Town Obelisk Audio Log,0x015B7,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+小镇,小镇近侧格栅录音左侧,Town Near Lattice Audio Log Left,0x32A0A,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+小镇,小镇教堂钟录音,Town Church Bell Audio Log,0x3C0F3,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+小镇,小镇近侧转向录音,Town Near Redirect Audio Log,0x3C107,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+小镇,小镇近侧格栅录音右侧,Town Near Lattice Audio Log Right,0x3C10A,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+小镇,小镇塔楼底面第三环境谜题,Town Tower Underside Third EP,0x03335,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+小镇,小镇塔楼底面第四环境谜题,Town Tower Underside Fourth EP,0x03412,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+小镇,小镇塔楼底面第一环境谜题,Town Tower Underside First EP,0x038A6,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+小镇,小镇塔楼底面第二环境谜题,Town Tower Underside Second EP,0x038AA,环境谜题,场景路线和原版观察区域,隔离老存档逐项可读,未逐题实测
+小镇,小镇黑色线塔楼环境谜题,Town Black Line Tower EP,0x03BCE,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+小镇,小镇黑色线转向环境谜题,Town Black Line Redirect EP,0x03BCF,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+小镇,小镇黑色线教堂环境谜题,Town Black Line Church EP,0x03BD1,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+小镇,小镇三色房屋红色环境谜题,Town RGB House Red EP,0x03E3F,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+小镇,小镇三色房屋绿色环境谜题,Town RGB House Green EP,0x03E40,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+小镇,小镇迷宫桥底面环境谜题,Town Maze Bridge Underside EP,0x28B8E,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+小镇,小镇棕色桥环境谜题,Town Brown Bridge EP,0x33692,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+小镇,小镇方尖碑,Town Obelisk,0x0A16C,方尖碑,世界坐标,由所属环境谜题汇总，隔离老存档 6/6,未逐题实测
+小镇,小镇三色房屋声音房间右侧,Town RGB House Sound Room Right,0x034E3,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇三色房屋声音房间左侧,Town RGB House Sound Room Left,0x034E4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇三色房屋楼上右侧,Town RGB House Upstairs Right,0x03C08,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇三色房屋楼上左侧,Town RGB House Upstairs Left,0x03C0C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇三重出口,Town Triple Exit,0x079DF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇货物箱体入口题板,Town Cargo Box Entry Panel,0x0A0C8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇屋顶散落题板,Town Rooftop Discard,0x17C71,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇货物箱体散落题板,Town Cargo Box Discard,0x17D01,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇透明,Town Transparent,0x18590,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇苹果树,Town Apple Tree,0x28938,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇迷宫屋顶桥控制板,Town Maze Rooftop Bridge Control,0x2896A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇三色房屋入口题板,Town RGB House Entry Panel,0x28998,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇木制屋顶下层排1,Town Wooden Roof Lower Row 1,0x2899C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇教堂入口题板,Town Church Entry Panel,0x28A0D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇木制屋顶下层排2,Town Wooden Roof Lower Row 2,0x28A33,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇教堂格栅,Town Church Lattice,0x28A69,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇迷宫题板,Town Maze Panel,0x28A79,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇木制屋顶下层排3,Town Wooden Roof Lower Row 3,0x28ABF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇木制屋顶下层排4,Town Wooden Roof Lower Row 4,0x28AC0,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇木制屋顶下层排5,Town Wooden Roof Lower Row 5,0x28AC1,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇红色屋顶1,Town Red Rooftop 1,0x28AC7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇红色屋顶2,Town Red Rooftop 2,0x28AC8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇红色屋顶3,Town Red Rooftop 3,0x28ACA,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇红色屋顶4,Town Red Rooftop 4,0x28ACB,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇红色屋顶5,Town Red Rooftop 5,0x28ACC,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇木制屋顶,Town Wooden Rooftop,0x28AD9,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇藤蔓,Town Vines,0x28AE3,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇高六边形,Town Tall Hexagonal,0x28B39,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+小镇,小镇三色房屋楼上三色控制板,Town RGB House Upstairs RGB Control,0x334D8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层后侧区段录音,Mountain Floor 1 Back Section Audio Log,0x00763,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+山内,山内一层废料圆柱录音,Mountain Floor 1 Trash Pillar Audio Log,0x011F9,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+山内,山内二层光桥控制器近侧录音,Mountain Floor 2 Light Bridge Controller Near Audio Log,0x32A08,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+山内,山内一层光桥控制器录音,Mountain Floor 1 Light Bridge Controller Audio Log,0x33AFF,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+山内,山底岩石录音,Mountain Bottom Floor Rocks Audio Log,0x3C0FF,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+山内,山底巨型谜题录音,Mountain Bottom Floor Giant Puzzle Audio Log,0x3C101,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+山内,山底黄色桥环境谜题,Mountain Bottom Floor Yellow Bridge EP,0x09D5D,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+山内,山底蓝色桥环境谜题,Mountain Bottom Floor Blue Bridge EP,0x09D5E,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+山内,山内二层粉色桥环境谜题,Mountain Floor 2 Pink Bridge EP,0x09D63,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+山内,山底洞穴入口题板,Mountain Bottom Floor Caves Entry Panel,0x00FF8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底圆柱房间入口左侧,Mountain Bottom Floor Pillars Room Entry Left,0x01983,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+山内,山底圆柱房间入口右侧,Mountain Bottom Floor Pillars Room Entry Right,0x01987,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+山内,山底右侧圆柱1,Mountain Bottom Floor Right Pillar 1,0x0383A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底左侧圆柱1,Mountain Bottom Floor Left Pillar 1,0x0383D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底左侧圆柱2,Mountain Bottom Floor Left Pillar 2,0x0383F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底左侧圆柱3,Mountain Bottom Floor Left Pillar 3,0x03859,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层光桥控制器,Mountain Floor 1 Light Bridge Controller,0x09E39,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底右侧圆柱2,Mountain Bottom Floor Right Pillar 2,0x09E56,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底右侧圆柱3,Mountain Bottom Floor Right Pillar 3,0x09E5A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层右侧排4,Mountain Floor 1 Right Row 4,0x09E69,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层左侧排7,Mountain Floor 1 Left Row 7,0x09E6B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层左侧排5,Mountain Floor 1 Left Row 5,0x09E6C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层左侧排6,Mountain Floor 1 Left Row 6,0x09E6F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层右侧排2,Mountain Floor 1 Right Row 2,0x09E71,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层右侧排3,Mountain Floor 1 Right Row 3,0x09E72,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层左侧排1,Mountain Floor 1 Left Row 1,0x09E73,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层左侧排2,Mountain Floor 1 Left Row 2,0x09E75,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层左侧排3,Mountain Floor 1 Left Row 3,0x09E78,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层左侧排4,Mountain Floor 1 Left Row 4,0x09E79,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层右侧排1,Mountain Floor 1 Right Row 1,0x09E7A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层右侧排5,Mountain Floor 1 Right Row 5,0x09E7B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层光桥控制器近侧,Mountain Floor 2 Light Bridge Controller Near,0x09E86,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层废料圆柱1,Mountain Floor 1 Trash Pillar 1,0x09EAD,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层废料圆柱2,Mountain Floor 1 Trash Pillar 2,0x09EAF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层光桥控制器远侧,Mountain Floor 2 Light Bridge Controller Far,0x09ED8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层电梯控制板题板,Mountain Floor 2 Elevator Control Panel,0x09EEB,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底巨型谜题顶部左侧,Mountain Bottom Floor Giant Puzzle Top Left,0x09EFF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底巨型谜题顶部右侧,Mountain Bottom Floor Giant Puzzle Top Right,0x09F01,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层后侧排3,Mountain Floor 1 Back Row 3,0x09F6E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底巨型谜题底层右侧,Mountain Bottom Floor Giant Puzzle Bottom Right,0x09F8E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底巨型谜题底层左侧,Mountain Bottom Floor Giant Puzzle Bottom Left,0x09FC1,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层远侧排1,Mountain Floor 2 Far Row 1,0x09FCC,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层远侧排2,Mountain Floor 2 Far Row 2,0x09FCE,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层远侧排3,Mountain Floor 2 Far Row 3,0x09FCF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层远侧排4,Mountain Floor 2 Far Row 4,0x09FD0,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层远侧排5,Mountain Floor 2 Far Row 5,0x09FD1,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层远侧排6,Mountain Floor 2 Far Row 6,0x09FD2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层近侧排1,Mountain Floor 2 Near Row 1,0x09FD3,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层近侧排2,Mountain Floor 2 Near Row 2,0x09FD4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层近侧排3,Mountain Floor 2 Near Row 3,0x09FD6,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层近侧排4,Mountain Floor 2 Near Row 4,0x09FD7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层近侧排5,Mountain Floor 2 Near Row 5,0x09FD8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底巨型谜题,Mountain Bottom Floor Giant Puzzle,0x09FDA,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内二层电梯散落题板,Mountain Floor 2 Elevator Discard,0x17F93,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底散落题板,Mountain Bottom Floor Discard,0x17FA2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底右侧圆柱4,Mountain Bottom Floor Right Pillar 4,0x33961,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底左侧圆柱4,Mountain Bottom Floor Left Pillar 4,0x339BB,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层后侧排1,Mountain Floor 1 Back Row 1,0x33AF5,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山内一层后侧排2,Mountain Floor 1 Back Row 2,0x33AF7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山内,山底电梯启动,Mountain Bottom Floor Elevator Start,0x3D9A9,面板,已在原版题面计算节点路线,隔离老存档逐项可读,未逐题实测
+山外,山顶笔记本电脑录音,Mountaintop Laptop Audio Log,0x00A0F,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+山外,山腰近侧散落题板录音,Mountainside Near Discard Audio Log,0x3C103,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+山外,山顶河流形状环境谜题,Mountaintop River Shape EP,0x001A3,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+山外,山腰视觉河流环境谜题,Mountainside Apparent River EP,0x03C07,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+山外,山腰雷云环境谜题,Mountainside Thundercloud EP,0x28B91,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+山外,山腰灌木环境谜题,Mountainside Bush EP,0x33505,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+山外,山腰云循环环境谜题,Mountainside Cloud Cycle EP,0x335AE,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+山外,山顶拱门白色左侧环境谜题,Mountaintop Arch White Left EP,0x3369A,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+山外,山顶拱门白色右侧环境谜题,Mountaintop Arch White Right EP,0x336C8,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+山外,山顶拱门黑色环境谜题,Mountaintop Arch Black EP,0x3370E,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+山外,山腰方尖碑,Mountainside Obelisk,0x00367,方尖碑,世界坐标,由所属环境谜题汇总，隔离老存档 6/6,未逐题实测
+山外,山腰密室题板,Mountainside Vault Panel,0x002A6,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山外,山顶河流形状,Mountaintop River Shape,0x0042D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山外,山顶箱体短,Mountaintop Box Short,0x09F7F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山外,山顶山体入口题板,Mountaintop Mountain Entry Panel,0x17C34,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+山外,山腰散落题板,Mountainside Discard,0x17C42,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外顶部的大门录音,Outside Tutorial Top of Gate Audio Log,0x0050A,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外树排录音,Outside Tutorial Tree Row Audio Log,0x015C0,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外露台屋顶录音,Outside Tutorial Patio Roof Audio Log,0x339A8,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外哨站录音,Outside Tutorial Outpost Audio Log,0x339A9,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外拖拉机环境谜题,Outside Tutorial Tractor EP,0x035C7,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外花园环境谜题,Outside Tutorial Garden EP,0x03D06,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外小镇下水道环境谜题,Outside Tutorial Town Sewer EP,0x28A2F,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外小径环境谜题,Outside Tutorial Path EP,0x334A3,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外树排2,Outside Tutorial Tree Row 2,0x0001B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外树排4,Outside Tutorial Tree Row 4,0x0001C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外树排5,Outside Tutorial Tree Row 5,0x0001D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外树排6,Outside Tutorial Tree Row 6,0x0001E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外树排7,Outside Tutorial Tree Row 7,0x0001F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外树排8,Outside Tutorial Tree Row 8,0x00020,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外树排9,Outside Tutorial Tree Row 9,0x00021,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,果园苹果树2,Orchard Apple Tree 2,0x0003B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,果园苹果树3,Orchard Apple Tree 3,0x00055,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外棚屋排1,Outside Tutorial Shed Row 1,0x0005D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外棚屋排2,Outside Tutorial Shed Row 2,0x0005E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外棚屋排3,Outside Tutorial Shed Row 3,0x0005F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外棚屋排4,Outside Tutorial Shed Row 4,0x00060,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外棚屋排5,Outside Tutorial Shed Row 5,0x00061,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,果园苹果树1,Orchard Apple Tree 1,0x00143,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外树排3,Outside Tutorial Tree Row 3,0x012C9,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外树排1,Outside Tutorial Tree Row 1,0x018AF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,果园苹果树4,Orchard Apple Tree 4,0x032F7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,果园苹果树5,Orchard Apple Tree 5,0x032FF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外密室题板,Outside Tutorial Vault Panel,0x033D4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外哨站出口题板,Outside Tutorial Outpost Exit Panel,0x04CA4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外哨站入口题板,Outside Tutorial Outpost Entry Panel,0x0A171,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+庭院外,庭院外散落题板,Outside Tutorial Discard,0x17CFB,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋绿色桥录音,Treehouse Green Bridge Audio Log,0x015C1,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+树屋,树屋入口区域录音,Treehouse Entry Area Audio Log,0x3C104,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+树屋,树屋沙滩沉船岸边录音,Treehouse Beach Shipwreck Shore Audio Log,0x3C12A,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+树屋,树屋沙滩岩石阴影环境谜题,Treehouse Beach Rock Shadow EP,0x0053D,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+树屋,树屋沙滩沙阴影环境谜题,Treehouse Beach Sand Shadow EP,0x0053E,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+树屋,树屋烧焦房屋沙滩环境谜题,Treehouse Burned House Beach EP,0x00769,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+树屋,树屋右侧橙色桥环境谜题,Treehouse Right Orange Bridge EP,0x220A7,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+树屋,树屋沙滩两侧橙色桥环境谜题,Treehouse Beach Both Orange Bridges EP,0x220BD,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+树屋,树屋浮标环境谜题,Treehouse Buoy EP,0x33721,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+树屋,树屋方尖碑,Treehouse Obelisk,0x00097,方尖碑,世界坐标,由所属环境谜题汇总，隔离老存档 6/6,未逐题实测
+树屋,树屋第二门题板,Treehouse Second Door Panel,0x02886,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第一门题板,Treehouse First Door Panel,0x0288C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋吊桥题板,Treehouse Drawbridge Panel,0x037FF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第三门题板,Treehouse Third Door Panel,0x0A182,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第二紫色桥5,Treehouse Second Purple Bridge 5,0x17BDF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋右侧橙色桥4兼转向控制,Treehouse Right Orange Bridge 4 & Directional,0x17CE3,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第一紫色桥3,Treehouse First Purple Bridge 3,0x17CE4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第一紫色桥4,Treehouse First Purple Bridge 4,0x17D2D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第一紫色桥5,Treehouse First Purple Bridge 5,0x17D6C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋黄色桥1,Treehouse Yellow Bridge 1,0x17D72,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋黄色桥3,Treehouse Yellow Bridge 3,0x17D74,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋右侧橙色桥1,Treehouse Right Orange Bridge 1,0x17D88,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋右侧橙色桥3,Treehouse Right Orange Bridge 3,0x17D8C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋右侧橙色桥9,Treehouse Right Orange Bridge 9,0x17D8E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋黄色桥2,Treehouse Yellow Bridge 2,0x17D8F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第二紫色桥6,Treehouse Second Purple Bridge 6,0x17D91,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第二紫色桥4,Treehouse Second Purple Bridge 4,0x17D97,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第二紫色桥2,Treehouse Second Purple Bridge 2,0x17D99,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第二紫色桥1,Treehouse Second Purple Bridge 1,0x17D9B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋黄色桥7,Treehouse Yellow Bridge 7,0x17D9C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋黄色桥5,Treehouse Yellow Bridge 5,0x17D9E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋右侧橙色桥12,Treehouse Right Orange Bridge 12,0x17DA2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第二紫色桥3,Treehouse Second Purple Bridge 3,0x17DAA,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋黄色桥4,Treehouse Yellow Bridge 4,0x17DAC,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥13,Treehouse Left Orange Bridge 13,0x17DAE,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥14,Treehouse Left Orange Bridge 14,0x17DB0,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋右侧橙色桥11,Treehouse Right Orange Bridge 11,0x17DB1,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋右侧橙色桥6,Treehouse Right Orange Bridge 6,0x17DB2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥1,Treehouse Left Orange Bridge 1,0x17DB3,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋右侧橙色桥2,Treehouse Right Orange Bridge 2,0x17DB4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥2,Treehouse Left Orange Bridge 2,0x17DB5,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥3,Treehouse Left Orange Bridge 3,0x17DB6,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋右侧橙色桥10兼转向控制,Treehouse Right Orange Bridge 10 & Directional,0x17DB7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥7,Treehouse Left Orange Bridge 7,0x17DB8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋黄色桥6,Treehouse Yellow Bridge 6,0x17DB9,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥4,Treehouse Left Orange Bridge 4,0x17DC0,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋黄色桥8,Treehouse Yellow Bridge 8,0x17DC2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋黄色桥9,Treehouse Yellow Bridge 9,0x17DC4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第二紫色桥7,Treehouse Second Purple Bridge 7,0x17DC6,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第一紫色桥2,Treehouse First Purple Bridge 2,0x17DC7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋第一紫色桥1,Treehouse First Purple Bridge 1,0x17DC8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋右侧橙色桥8,Treehouse Right Orange Bridge 8,0x17DCA,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋右侧橙色桥7,Treehouse Right Orange Bridge 7,0x17DCC,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋右侧橙色桥5,Treehouse Right Orange Bridge 5,0x17DCD,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥9兼转向控制,Treehouse Left Orange Bridge 9 & Directional,0x17DD1,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥5,Treehouse Left Orange Bridge 5,0x17DD7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥6,Treehouse Left Orange Bridge 6,0x17DD9,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥15,Treehouse Left Orange Bridge 15,0x17DDB,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥8,Treehouse Left Orange Bridge 8,0x17DDC,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥10,Treehouse Left Orange Bridge 10,0x17DDE,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥11,Treehouse Left Orange Bridge 11,0x17DE3,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋左侧橙色桥12,Treehouse Left Orange Bridge 12,0x17DEC,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋绿色桥1,Treehouse Green Bridge 1,0x17E3C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋绿色桥2,Treehouse Green Bridge 2,0x17E4D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋绿色桥3,Treehouse Green Bridge 3,0x17E4F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋绿色桥4兼转向控制,Treehouse Green Bridge 4 & Directional,0x17E52,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋绿色桥5,Treehouse Green Bridge 5,0x17E5B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋绿色桥6,Treehouse Green Bridge 6,0x17E5F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋绿色桥7,Treehouse Green Bridge 7,0x17E61,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋激光散落题板,Treehouse Laser Discard,0x17FA0,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+树屋,树屋绿色桥散落题板,Treehouse Green Bridge Discard,0x17FA9,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沉船,沉船导航房间录音,Shipwreck Navigation Room Audio Log,0x329FE,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+沉船,沉船船尾环境谜题,Shipwreck Stern EP,0x03A79,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沉船,沉船圆形远侧环境谜题,Shipwreck Circle Far EP,0x03B22,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沉船,沉船圆形左侧环境谜题,Shipwreck Circle Left EP,0x03B23,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沉船,沉船圆形近侧环境谜题,Shipwreck Circle Near EP,0x03B24,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沉船,沉船绳索内侧环境谜题,Shipwreck Rope Inner EP,0x28ABD,环境谜题,场景路线和视点条件标记中心,隔离老存档逐项可读,未逐题实测
+沉船,沉船绳索外侧环境谜题,Shipwreck Rope Outer EP,0x28ABE,环境谜题,场景路线和视点条件标记中心,隔离老存档逐项可读,未逐题实测
+沉船,沉船沙发环境谜题,Shipwreck Couch EP,0x3388F,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沉船,沉船密室题板,Shipwreck Vault Panel,0x00AFB,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沉船,沉船散落题板,Shipwreck Discard,0x17D28,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠断裂墙录音,Desert Broken Wall Audio Log,0x3C0FE,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠外墙右侧环境谜题,Desert Facade Right EP,0x0053C,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠外墙左侧环境谜题,Desert Facade Left EP,0x00771,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠电梯环境谜题,Desert Elevator EP,0x037BB,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠池塘房间近侧倒影环境谜题,Desert Pond Room Near Reflection EP,0x0A14C,环境谜题,场景路线和视点条件标记中心,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠池塘房间远侧倒影环境谜题,Desert Pond Room Far Reflection EP,0x0A14D,环境谜题,场景路线和视点条件标记中心,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠断裂墙直线环境谜题,Desert Broken Wall Straight EP,0x220E4,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠断裂墙转角环境谜题,Desert Broken Wall Bend EP,0x220E5,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠岸边环境谜题,Desert Shore EP,0x334B9,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠岛环境谜题,Desert Island EP,0x334BC,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠沙蛇形环境谜题,Desert Sand Snake EP,0x3351D,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠台阶左侧环境谜题,Desert Stairs Left EP,0x335C8,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠台阶右侧环境谜题,Desert Stairs Right EP,0x335C9,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠水位房间环境谜题,Desert Flood Room EP,0x337F8,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠方尖碑,Desert Obelisk,0x00359,方尖碑,世界坐标,由所属环境谜题汇总，隔离老存档 6/6,未逐题实测
+沙漠,沙漠光线房间1,Desert Light Room 1,0x00422,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠表面2,Desert Surface 2,0x0048F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠表面1,Desert Surface 1,0x00698,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠光线房间2,Desert Light Room 2,0x006E3,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠池塘房间4,Desert Pond Room 4,0x0078D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠池塘房间3,Desert Pond Room 3,0x008BB,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠池塘房间1,Desert Pond Room 1,0x00C72,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠水位房间4,Desert Flood Room 4,0x0117A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠水位房间2,Desert Flood Room 2,0x01205,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠池塘房间2,Desert Pond Room 2,0x0129D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠电梯房间六边形,Desert Elevator Room Hexagonal,0x012D7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠水位房间1,Desert Flood Room 1,0x04D18,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠表面5,Desert Surface 5,0x09DA6,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠表面3,Desert Surface 3,0x09F92,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠表面8,Desert Surface 8,0x09F94,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠电梯房间弯折2,Desert Elevator Room Bent 2,0x09FFF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠光线房间3,Desert Light Room 3,0x0A02D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠表面4,Desert Surface 4,0x0A036,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠表面6,Desert Surface 6,0x0A049,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠表面7,Desert Surface 7,0x0A053,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠电梯房间弯折1,Desert Elevator Room Bent 1,0x0A15C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠电梯房间弯折3,Desert Elevator Room Bent 3,0x0A15F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠密室题板,Desert Vault Panel,0x0CC7B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠电梯房间透明,Desert Elevator Room Transparent,0x17C31,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠散落题板,Desert Discard,0x17CE7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠水位房间5,Desert Flood Room 5,0x17ECA,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠水位房间6,Desert Flood Room 6,0x18076,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠水位房间3,Desert Flood Room 3,0x181AB,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沙漠,沙漠池塘房间5,Desert Pond Room 5,0x18313,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽捷径小径录音,Swamp Shortcut Path Audio Log,0x00761,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽紫色水下录音,Swamp Purple Underwater Audio Log,0x32A07,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽平移桥左侧环境谜题,Swamp Sliding Bridge Left EP,0x0105D,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽旋转桥逆时针环境谜题,Swamp Rotating Bridge CCW EP,0x016B2,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽紫色沙底层环境谜题,Swamp Purple Sand Bottom EP,0x035DE,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽紫色沙顶部环境谜题,Swamp Purple Sand Top EP,0x03601,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽紫色沙中间环境谜题,Swamp Purple Sand Middle EP,0x03603,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽旋转桥顺时针环境谜题,Swamp Rotating Bridge CW EP,0x036CE,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽长桥侧环境谜题,Swamp Long Bridge Side EP,0x03731,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽紫色水下左侧环境谜题,Swamp Purple Underwater Left EP,0x03A93,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽紫色水下右侧环境谜题,Swamp Purple Underwater Right EP,0x03A9E,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽青色水下平移桥环境谜题,Swamp Cyan Underwater Sliding Bridge EP,0x03AA6,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽平移桥右侧环境谜题,Swamp Sliding Bridge Right EP,0x0A304,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽船环境谜题,Swamp Boat EP,0x3365F,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽红色水下1,Swamp Red Underwater 1,0x00001,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽青色水下1,Swamp Cyan Underwater 1,0x00002,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽青色水下2,Swamp Cyan Underwater 2,0x00004,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽青色水下3,Swamp Cyan Underwater 3,0x00005,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽蓝色水下5,Swamp Blue Underwater 5,0x00006,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽之间桥远侧排1,Swamp Between Bridges Far Row 1,0x00007,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽之间桥远侧排2,Swamp Between Bridges Far Row 2,0x00008,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽之间桥远侧排3,Swamp Between Bridges Far Row 3,0x00009,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽之间桥远侧排4,Swamp Between Bridges Far Row 4,0x0000A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门正面3,Swamp Intro Front 3,0x00262,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门后侧1,Swamp Intro Back 1,0x00390,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽另一侧旋转桥1,Swamp Beyond Rotating Bridge 1,0x003B2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门正面1,Swamp Intro Front 1,0x00469,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门正面2,Swamp Intro Front 2,0x00472,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门正面4,Swamp Intro Front 4,0x00474,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门正面5,Swamp Intro Front 5,0x00553,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入口题板,Swamp Entry Panel,0x0056E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门正面6,Swamp Intro Front 6,0x0056F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽青色水下5,Swamp Cyan Underwater 5,0x00596,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽平移桥,Swamp Sliding Bridge,0x00609,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽平台排2,Swamp Platform Row 2,0x0097F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽平台排1,Swamp Platform Row 1,0x00982,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门后侧3,Swamp Intro Back 3,0x00983,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门后侧4,Swamp Intro Back 4,0x00984,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门后侧6,Swamp Intro Back 6,0x00985,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门后侧5,Swamp Intro Back 5,0x00986,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门后侧7,Swamp Intro Back 7,0x00987,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽平台排3,Swamp Platform Row 3,0x0098F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽平台排4,Swamp Platform Row 4,0x00990,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽之间桥近侧排1,Swamp Between Bridges Near Row 1,0x00999,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽之间桥近侧排2,Swamp Between Bridges Near Row 2,0x0099D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽之间桥近侧排3,Swamp Between Bridges Near Row 3,0x009A0,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽之间桥近侧排4,Swamp Between Bridges Near Row 4,0x009A1,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽紫色水下,Swamp Purple Underwater,0x009A6,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽蓝色水下1,Swamp Blue Underwater 1,0x009AB,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽蓝色水下2,Swamp Blue Underwater 2,0x009AD,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽蓝色水下3,Swamp Blue Underwater 3,0x009AE,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽蓝色水下4,Swamp Blue Underwater 4,0x009AF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽另一侧旋转桥2,Swamp Beyond Rotating Bridge 2,0x00A1E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽另一侧旋转桥3,Swamp Beyond Rotating Bridge 3,0x00C2E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽另一侧旋转桥4,Swamp Beyond Rotating Bridge 4,0x00E3A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门后侧2,Swamp Intro Back 2,0x010CA,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽青色水下4,Swamp Cyan Underwater 4,0x013E6,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽红色水下4,Swamp Red Underwater 4,0x014D1,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽红色水下2,Swamp Red Underwater 2,0x014D2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽红色水下3,Swamp Red Underwater 3,0x014D4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽激光捷径右侧题板,Swamp Laser Shortcut Right Panel,0x17C02,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽激光捷径左侧题板,Swamp Laser Shortcut Left Panel,0x17C05,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽迷宫控制板,Swamp Maze Control,0x17C0A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽平台捷径左侧题板,Swamp Platform Shortcut Left Panel,0x17C0D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽平台捷径右侧题板,Swamp Platform Shortcut Right Panel,0x17C0E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽迷宫控制板另一侧,Swamp Maze Control Other Side,0x17E07,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽长桥控制板,Swamp Long Bridge Control,0x17E2B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽入门后侧8,Swamp Intro Back 8,0x181A9,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽旋转桥,Swamp Rotating Bridge,0x181F5,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+沼泽,沼泽青色水下平移桥控制板,Swamp Cyan Underwater Sliding Bridge Control,0x18488,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴近侧山体捷径录音,Caves Near Mountain Shortcut Audio Log,0x338C9,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴楼上录音,Caves Upstairs Audio Log,0x338CA,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴楼梯录音,Caves Staircase Audio Log,0x338D7,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道录音,Caves Blue Tunnel Audio Log,0x3C135,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴天窗环境谜题,Caves Skylight EP,0x3397C,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴右侧楼上右侧排1,Caves Right Upstairs Right Row 1,0x00027,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴右侧楼上右侧排2,Caves Right Upstairs Right Row 2,0x00028,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴右侧楼上右侧排3,Caves Right Upstairs Right Row 3,0x00029,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴右侧楼上左侧排7,Caves Right Upstairs Left Row 7,0x0006A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴右侧楼上左侧排2,Caves Right Upstairs Left Row 2,0x0006B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴右侧楼上左侧排8,Caves Right Upstairs Left Row 8,0x0006C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴右侧楼上左侧排6,Caves Right Upstairs Left Row 6,0x00089,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴右侧楼上左侧排5,Caves Right Upstairs Left Row 5,0x0008A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴右侧楼上左侧排3,Caves Right Upstairs Left Row 3,0x0008B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴右侧楼上左侧排4,Caves Right Upstairs Left Row 4,0x0008C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴右侧楼上左侧排1,Caves Right Upstairs Left Row 1,0x0008F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道右侧第一1,Caves Blue Tunnel Right First 1,0x00190,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道右侧第一2,Caves Blue Tunnel Right First 2,0x00558,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道右侧第一3,Caves Blue Tunnel Right First 3,0x00567,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道右侧第一4,Caves Blue Tunnel Right First 4,0x006FE,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道左侧第二1,Caves Blue Tunnel Left Second 1,0x008B8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道左侧第二2,Caves Blue Tunnel Left Second 2,0x00973,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道左侧第二3,Caves Blue Tunnel Left Second 3,0x0097B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道左侧第二4,Caves Blue Tunnel Left Second 4,0x0097D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道左侧第二5,Caves Blue Tunnel Left Second 5,0x0097E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道右侧第二1,Caves Blue Tunnel Right Second 1,0x00994,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道右侧第二3,Caves Blue Tunnel Right Second 3,0x00995,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道右侧第二4,Caves Blue Tunnel Right Second 4,0x00996,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道右侧第二5,Caves Blue Tunnel Right Second 5,0x00998,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道左侧第三1,Caves Blue Tunnel Left Third 1,0x009A4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道左侧第四1,Caves Blue Tunnel Left Fourth 1,0x00A72,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴第一楼层右侧,Caves First Floor Right,0x00B71,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道右侧第三1,Caves Blue Tunnel Right Third 1,0x018A0,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道左侧第一1,Caves Blue Tunnel Left First 1,0x01A0D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴第一楼层中间,Caves First Floor Middle,0x01A31,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴山体捷径题板,Caves Mountain Shortcut Panel,0x021D7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴独立圆柱,Caves Lone Pillar,0x09DD5,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴左侧楼上左侧排1,Caves Left Upstairs Left Row 1,0x0A16B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴终局挑战入口题板,Caves Challenge Entry Panel,0x0A16E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴左侧楼上左侧排2,Caves Left Upstairs Left Row 2,0x0A2CE,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴左侧楼上左侧排3,Caves Left Upstairs Left Row 3,0x0A2D7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴左侧楼上左侧排4,Caves Left Upstairs Left Row 4,0x0A2DD,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴左侧楼上左侧排5,Caves Left Upstairs Left Row 5,0x0A2EA,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴沼泽捷径题板,Caves Swamp Shortcut Panel,0x17CF2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴左侧楼上单块,Caves Left Upstairs Single,0x17FB9,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴第四木制光束,Caves Fourth Wooden Beam,0x288AA,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴第一木制光束,Caves First Wooden Beam,0x288EA,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴第二木制光束,Caves Second Wooden Beam,0x288FC,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴第三木制光束,Caves Third Wooden Beam,0x289E7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴第一楼层左侧,Caves First Floor Left,0x32962,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴第一楼层搁浅,Caves First Floor Grounded,0x32966,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴蓝色隧道右侧第二2,Caves Blue Tunnel Right Second 2,0x334D5,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴电梯内部控制板,Caves Elevator Inside Control,0x335AB,面板,已在原版题面计算节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴电梯上层外部控制板,Caves Elevator Upper Outside Control,0x335AC,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+洞穴,洞穴电梯下层外部控制板,Caves Elevator Lower Outside Control,0x3369D,面板,已在原版题面计算节点路线,隔离老存档逐项可读,未逐题实测
+海上,船树屋岩石录音,Boat Treehouse Rock Audio Log,0x3C0F7,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+海上,船断裂船录音,Boat Broken Boat Audio Log,0x3C0FD,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+海上,船货物箱体环境谜题,Boat Cargo Box EP,0x035C9,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+海上,船沉船逆时针底面环境谜题,Boat Shipwreck CCW Underside EP,0x03B25,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+海上,船教学区苔藓环境谜题,Boat Tutorial Moss EP,0x03C19,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+海上,船温室黄色线环境谜题,Boat Bunker Yellow Line EP,0x03D0D,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+海上,船沙漠环境谜题,Boat Desert EP,0x22106,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+海上,船小镇长下水道环境谜题,Boat Town Long Sewer EP,0x28A37,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+海上,船沉船绿色环境谜题,Boat Shipwreck Green EP,0x28B29,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+海上,船沉船顺时针底面环境谜题,Boat Shipwreck CW Underside EP,0x28B2A,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+海上,船教学区环境谜题,Boat Tutorial EP,0x33857,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+海上,船教学区倒影环境谜题,Boat Tutorial Reflection EP,0x33879,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+海上,船速控制,Boat Speed,0x34C7F,面板,已在原版题面计算节点路线,隔离老存档逐项可读,未逐题实测
+海上,航线图,Boat Map,0x34D96,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室绿色房间录音,Bunker Green Room Audio Log,0x32A00,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+温室,温室绿色房间花坛环境谜题,Bunker Green Room Flowers EP,0x000D3,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+温室,温室有色门环境谜题,Bunker Tinted Door EP,0x035F5,环境谜题,场景路线和视点条件标记中心,隔离老存档逐项可读,未逐题实测
+温室,温室入门后侧1,Bunker Intro Back 1,0x09D9F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室入门后侧2,Bunker Intro Back 2,0x09DA1,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室入门后侧3,Bunker Intro Back 3,0x09DA2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室入门后侧4,Bunker Intro Back 4,0x09DAF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室入门左侧1,Bunker Intro Left 1,0x09F7D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室入门左侧4,Bunker Intro Left 4,0x09F82,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室入门左侧2,Bunker Intro Left 2,0x09FDC,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室入门左侧3,Bunker Intro Left 3,0x09FF7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室入门左侧5,Bunker Intro Left 5,0x09FF8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室玻璃房间1,Bunker Glass Room 1,0x0A010,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室玻璃房间2,Bunker Glass Room 2,0x0A01B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室玻璃房间3,Bunker Glass Room 3,0x0A01F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室电梯控制板,Bunker Elevator Control,0x0A079,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室入口题板,Bunker Entry Panel,0x17C2E,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室紫外线房间1,Bunker UV Room 1,0x17E63,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+温室,温室紫外线房间2,Bunker UV Room 2,0x17E67,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊花瓶环境谜题,Glass Factory Vase EP,0x28B8A,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊后侧墙3,Glass Factory Back Wall 3,0x00059,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊后侧墙5,Glass Factory Back Wall 5,0x0005C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊后侧墙4,Glass Factory Back Wall 4,0x00062,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊正面2,Glass Factory Front 2,0x00081,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊熔炉2,Glass Factory Melting 2,0x00082,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊正面3,Glass Factory Front 3,0x00083,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊熔炉1,Glass Factory Melting 1,0x00084,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊后侧墙1,Glass Factory Back Wall 1,0x00086,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊后侧墙2,Glass Factory Back Wall 2,0x00087,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊正面1,Glass Factory Front 1,0x0008D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊入口题板,Glass Factory Entry Panel,0x01A54,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊熔炉3,Glass Factory Melting 3,0x0343A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+玻璃工坊,玻璃工坊散落题板,Glass Factory Discard,0x3C12B,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战水面录音,Challenge Water Audio Log,0x338C1,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战水面环境谜题,Challenge Water EP,0x28B30,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战对称,Challenge Symmetry,0x0051F,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战星形与拼块,Challenge Stars and Shapers,0x00524,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战小型基础,Challenge Small Basic,0x0088E,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战大型基础,Challenge Big Basic,0x00BAF,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战方块,Challenge Square,0x00BF3,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战迷宫地图,Challenge Maze Map,0x00C09,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战选板方块2左侧,Challenge Choice Squares 2 Left,0x00C22,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战选板方块2中间,Challenge Choice Squares 2 Middle,0x00C59,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战选板方块2右侧,Challenge Choice Squares 2 Right,0x00C68,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战选板方块左侧,Challenge Choice Squares Left,0x00C80,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战选板方块中间,Challenge Choice Squares Middle,0x00CA1,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战选板方块右侧,Challenge Choice Squares Right,0x00CB9,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战大型基础2,Challenge Big Basic 2,0x00CD4,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战星形与线点,Challenge Stars and Dots,0x00CDB,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战迷宫隐藏2,Challenge Maze Hidden 2,0x034EC,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战迷宫隐藏1,Challenge Maze Hidden 1,0x034F4,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战隧道入口题板,Challenge Tunnels Entry Panel,0x039B4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战左侧计时器,Challenge Left Timer,0x04CB3,面板,通关挑战时由游戏联动计入,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战中间计时器,Challenge Middle Timer,0x04CB5,面板,通关挑战时由游戏联动计入,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战右侧计时器,Challenge Right Timer,0x04CB6,面板,通关挑战时由游戏联动计入,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战方块圆柱,Challenge Squares Pillar,0x1C319,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+终局挑战,终局挑战线点圆柱,Challenge Dots Pillar,0x1C31A,面板,读取当轮布局，实时求解,隔离老存档逐项可读,未逐题实测
+起始庭院,起始通道环境谜题,Tutorial First Hallway EP,0x01848,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+起始庭院,教学区大门环境谜题,Tutorial Gate EP,0x3352F,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+起始庭院,教学区云环境谜题,Tutorial Cloud EP,0x33530,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+起始庭院,教学区露台花坛环境谜题,Tutorial Patio Flowers EP,0x33600,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+起始庭院,起始通道直线,Tutorial First Hallway Straight,0x00064,面板,内置节点路线,隔离老存档逐项可读,已接受
+起始庭院,起始通道转角,Tutorial First Hallway Bend,0x00182,面板,内置节点路线,隔离老存档逐项可读,已接受
+起始庭院,教学区正面中央,Tutorial Front Center,0x00293,面板,内置节点路线,隔离老存档逐项可读,已接受
+起始庭院,教学区中央左侧,Tutorial Center Left,0x00295,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+起始庭院,教学区正面左侧,Tutorial Front Left,0x002C2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+起始庭院,教学区大门关闭,Tutorial Gate Close,0x03505,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+起始庭院,教学区大门开启,Tutorial Gate Open,0x03629,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+起始庭院,教学区后侧右侧,Tutorial Back Right,0x0A3B2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+起始庭院,教学区后侧左侧,Tutorial Back Left,0x0A3B5,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+起始庭院,教学区圆柱,Tutorial Pillar,0x0C335,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+起始庭院,教学区露台楼层,Tutorial Patio Floor,0x0C373,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂近侧台阶录音,Quarry Stoneworks Near Stairs Audio Log,0x329FF,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋吊钩环境谜题,Quarry Boathouse Hook EP,0x005F6,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂升降机环境谜题,Quarry Stoneworks Lift EP,0x00614,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂坡道环境谜题,Quarry Stoneworks Ramp EP,0x0069D,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋活动坡道环境谜题,Quarry Boathouse Moving Ramp EP,0x00859,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+采石场,采石场铁轨环境谜题,Quarry Railroad EP,0x17CB9,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+采石场,采石场岩石线环境谜题,Quarry Rock Line EP,0x289CF,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+采石场,采石场岩石线倒影环境谜题,Quarry Rock Line Reflection EP,0x289D1,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+采石场,采石场岸边环境谜题,Quarry Shore EP,0x28A4A,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+采石场,采石场沙堆环境谜题,Quarry Sand Pile EP,0x28A4C,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+采石场,采石场入口管道环境谜题,Quarry Entrance Pipe EP,0x334B6,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+采石场,采石场方尖碑,Quarry Obelisk,0x22073,方尖碑,世界坐标,由所属环境谜题汇总，隔离老存档 6/6,未逐题实测
+采石场,采石场石材厂上层排1,Quarry Stoneworks Upper Row 1,0x00557,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂上层排2,Quarry Stoneworks Upper Row 2,0x005F1,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂上层排3,Quarry Stoneworks Upper Row 3,0x00620,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂上层排4,Quarry Stoneworks Upper Row 4,0x009F5,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂下层排1,Quarry Stoneworks Lower Row 1,0x00E0C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂上层排5,Quarry Stoneworks Upper Row 5,0x0146C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂下层排2,Quarry Stoneworks Lower Row 2,0x01489,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂下层排3,Quarry Stoneworks Lower Row 3,0x0148A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂下层排4,Quarry Stoneworks Lower Row 4,0x014D9,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂下层排5,Quarry Stoneworks Lower Row 5,0x014E7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂下层排6,Quarry Stoneworks Lower Row 6,0x014E8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂上层排8,Quarry Stoneworks Upper Row 8,0x014E9,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂入口右侧题板,Quarry Stoneworks Entry Right Panel,0x01E59,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂入口左侧题板,Quarry Stoneworks Entry Left Panel,0x01E5A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋正面排5,Quarry Boathouse Front Row 5,0x021AE,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋正面排4,Quarry Boathouse Front Row 4,0x021AF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋正面排3,Quarry Boathouse Front Row 3,0x021B0,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋正面排1,Quarry Boathouse Front Row 1,0x021B3,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋正面排2,Quarry Boathouse Front Row 2,0x021B4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋后侧第一排1,Quarry Boathouse Back First Row 1,0x021B5,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋后侧第一排2,Quarry Boathouse Back First Row 2,0x021B6,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋后侧第一排3,Quarry Boathouse Back First Row 3,0x021B7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋后侧第一排4,Quarry Boathouse Back First Row 4,0x021BB,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋入门右侧,Quarry Boathouse Intro Right,0x021D5,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋入门左侧,Quarry Boathouse Intro Left,0x034D4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场激光题板,Quarry Laser Panel,0x03612,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂上层升降机控制板,Quarry Stoneworks Upper Lift Control,0x03675,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂上层坡道控制板,Quarry Stoneworks Upper Ramp Control,0x03676,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂台阶题板,Quarry Stoneworks Stairs Panel,0x03677,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂下层坡道控制板,Quarry Stoneworks Lower Ramp Control,0x03678,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂下层升降机控制板,Quarry Stoneworks Lower Lift Control,0x03679,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂控制室右侧,Quarry Stoneworks Control Room Right,0x0367C,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂上层排7,Quarry Stoneworks Upper Row 7,0x03686,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋坡道高度控制板,Quarry Boathouse Ramp Height Control,0x03852,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋坡道水平控制板,Quarry Boathouse Ramp Horizontal Control,0x03858,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋后侧第一排6,Quarry Boathouse Back First Row 6,0x09DB1,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋后侧第一排8,Quarry Boathouse Back First Row 8,0x09DB3,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋后侧第一排9,Quarry Boathouse Back First Row 9,0x09DB4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋后侧第一排5,Quarry Boathouse Back First Row 5,0x09DB5,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场入口1题板,Quarry Entry 1 Panel,0x09E57,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋后侧第二排1,Quarry Boathouse Back Second Row 1,0x0A3CB,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋后侧第二排2,Quarry Boathouse Back Second Row 2,0x0A3CC,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋后侧第二排3,Quarry Boathouse Back Second Row 3,0x0A3D0,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场入口2题板,Quarry Entry 2 Panel,0x17C09,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场电梯控制板,Quarry Elevator Control,0x17CC4,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场散落题板,Quarry Discard,0x17CF0,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋吊钩控制板,Quarry Boathouse Hook Control,0x275FA,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场船屋后侧第一排7,Quarry Boathouse Back First Row 7,0x3C124,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂控制室左侧,Quarry Stoneworks Control Room Left,0x3C125,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+采石场,采石场石材厂上层排6,Quarry Stoneworks Upper Row 6,0x3C12D,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林货物箱体录音,Shadows Cargo Box Audio Log,0x32A0E,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林激光房间录音,Shadows Laser Room Audio Log,0x3C10C,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林采石场石材厂屋顶通风口环境谜题,Shadows Quarry Stoneworks Rooftop Vent EP,0x28A7B,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林入门5,Shadows Intro 5,0x0A8DC,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林入门8,Shadows Intro 8,0x0A8E0,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林入门6,Shadows Intro 6,0x0AC74,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林入门7,Shadows Intro 7,0x0AC7A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林激光题板,Shadows Laser Panel,0x19650,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林远侧3,Shadows Far 3,0x196E2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林远侧7,Shadows Far 7,0x196F8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林远侧4,Shadows Far 4,0x1972A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林远侧8,Shadows Far 8,0x1972F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林入门4,Shadows Intro 4,0x19771,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林近侧1,Shadows Near 1,0x19797,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林近侧2,Shadows Near 2,0x1979A,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林近侧3,Shadows Near 3,0x197E0,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林近侧5,Shadows Near 5,0x197E5,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林近侧4,Shadows Near 4,0x197E8,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林远侧6,Shadows Far 6,0x19806,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林远侧5,Shadows Far 5,0x19809,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林入门1,Shadows Intro 1,0x198B5,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林入门2,Shadows Intro 2,0x198BD,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林入门3,Shadows Intro 3,0x198BF,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林远侧2,Shadows Far 2,0x1C33F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+阴影森林,阴影森林远侧1,Shadows Far 1,0x386FA,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+隧道,隧道近侧小镇捷径录音,Tunnels Near Town Shortcut Audio Log,0x338BD,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+隧道,隧道密室箱体录音,Tunnels Vault Box Audio Log,0x3C105,录音,世界坐标,隔离老存档逐项可读,未逐题实测
+隧道,隧道剧院花坛环境谜题,Tunnels Theater Flowers EP,0x33A20,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+隧道,隧道小镇捷径题板,Tunnels Town Shortcut Panel,0x09E85,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+风车与剧院,风车第三叶片环境谜题,Windmill Third Blade EP,0x000F7,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+风车与剧院,风车第二叶片环境谜题,Windmill Second Blade EP,0x037B2,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+风车与剧院,风车第一叶片环境谜题,Windmill First Blade EP,0x037B6,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院日食环境谜题,Theater Eclipse EP,0x339B6,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院窗环境谜题,Theater Window EP,0x33A29,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院门环境谜题,Theater Door EP,0x33A2A,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院教堂环境谜题,Theater Church EP,0x33B06,环境谜题,场景路线和图案起点,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院山体影片,Theater Mountain Video,0x03545,影片,放映厅输入图案,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院终局挑战影片,Theater Challenge Video,0x03549,影片,放映厅输入图案,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院丛林影片,Theater Jungle Video,0x0354E,影片,放映厅输入图案,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院沉船影片,Theater Shipwreck Video,0x0354F,影片,放映厅输入图案,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院沙漠影片,Theater Desert Video,0x03552,影片,放映厅输入图案,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院教学区影片,Theater Tutorial Video,0x03553,影片,放映厅输入图案,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院影片输入板,Theater Video Input,0x00815,公共输入板,可切换六段影片图案,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院出口左侧题板,Theater Exit Left Panel,0x0A168,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院散落题板,Theater Discard,0x17CF7,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+风车与剧院,风车转弯控制板,Windmill Turn Control,0x17D02,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+风车与剧院,风车入口题板,Windmill Entry Panel,0x17F5F,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+风车与剧院,风车剧院入口题板,Windmill Theater Entry Panel,0x17F89,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
+风车与剧院,剧院出口右侧题板,Theater Exit Right Panel,0x33AB2,面板,内置节点路线,隔离老存档逐项可读,未逐题实测
