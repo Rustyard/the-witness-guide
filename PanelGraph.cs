@@ -24,11 +24,23 @@ public sealed class PanelGraph {
     public bool Same(PanelGraph other){
         return other!=null && id==other.id && style==other.style && cyl==other.cyl && grid.SequenceEqual(other.grid) && xy.SequenceEqual(other.xy) && flags.SequenceEqual(other.flags)&&A.SequenceEqual(other.A)&&B.SequenceEqual(other.B)&&deco.SequenceEqual(other.deco)&&sym.SequenceEqual(other.sym)&&seq.SequenceEqual(other.seq);
     }
+    public uint RouteSignature(){
+        unchecked{
+            uint hash=2166136261;
+            foreach(var values in new[]{new[]{id,style,cyl},grid,flags,A,B,deco,sym,seq}){
+                hash=(hash^(uint)values.Length)*16777619;
+                foreach(int value in values)hash=(hash^(uint)value)*16777619;
+            }
+            return hash;
+        }
+    }
 }
 public sealed class PuzzleSearch {
     readonly PanelGraph g; readonly int w,h,cols;readonly List<int>[] neighbors;readonly bool[] used;
     readonly List<int> path=new List<int>(); readonly CancellationToken cancel; readonly Stopwatch timer=Stopwatch.StartNew();
     readonly int[] mirror;readonly int[] dotNodes;int visits; public bool Exhausted;
+    Func<int[],bool> acceptRoute;
+    int requiredEnd=-1;
     public PuzzleSearch(PanelGraph graph,CancellationToken token){
         g=graph;cancel=token;w=g.grid[0];h=g.grid[1];cols=w-(g.cyl!=0?0:1);
         neighbors=g.flags.Select(f=>new List<int>()).ToArray();used=new bool[g.flags.Length];
@@ -41,14 +53,86 @@ public sealed class PuzzleSearch {
         foreach(int start in Enumerable.Range(0,used.Length).Where(i=>(g.flags[i]&2)!=0))if(Search(start))return path.ToArray();
         Exhausted=true;return null;
     }
-    bool Search(int node){
-        if((++visits&255)==0){cancel.ThrowIfCancellationRequested();if(timer.ElapsedMilliseconds>4000)throw new TimeoutException("本轮求解超时。");}
+    public bool Accepts(int[] route){
+        if(route.Length<2||route.Any(i=>i<0||i>=used.Length))return false;
+        if((g.flags[route[0]]&2)==0||(g.flags[route.Last()]&1)==0)return false;
+        for(int n=0;n<route.Length;n++){
+            int i=route[n],m=mirror==null?-1:mirror[i];
+            if(used[i]||(mirror!=null&&(m<0||m>=used.Length||m==i||used[m]||
+                (g.flags[i]&0x200)!=0||(g.flags[m]&0x100)!=0)))return false;
+            if(n>0&&(!neighbors[route[n-1]].Contains(i)||
+                (m>=0&&!neighbors[mirror[route[n-1]]].Contains(m))))return false;
+            if(n+1<route.Length&&(g.flags[i]&1)!=0)return false;
+            used[i]=true;if(m>=0)used[m]=true;
+            path.Add(i);
+        }
+        return (mirror==null||(g.flags[mirror[route.Last()]]&1)!=0)&&dotNodes.All(i=>used[i])&&ValidateRegions();
+    }
+    public int[][] FindRoutes(int count,int milliseconds,IEnumerable<int[]> existing,bool byBranch){
+        var result=new List<int[]>();
+        if(byBranch){
+            foreach(int end in Enumerable.Range(0,used.Length).Where(i=>(g.flags[i]&1)!=0))
+                foreach(int start in Enumerable.Range(0,used.Length).Where(i=>(g.flags[i]&2)!=0))
+                    foreach(int first in neighbors[start]){
+                        if(existing.Concat(result).Any(p=>p.Length>1&&p[0]==start&&p[1]==first&&p.Last()==end))continue;
+                        requiredEnd=end;
+                        timer.Restart();visits=0;searchLimit=milliseconds;
+                        acceptRoute=p=>true;
+                        try{
+                            if(Search(start,first))result.Add(path.ToArray());
+                        }catch(TimeoutException){}
+                        path.Clear();Array.Clear(used,0,used.Length);
+                        if(result.Count>=count)return result.ToArray();
+                    }
+        }else{
+            var known=new HashSet<string>(existing.Select(p=>String.Join(",",p)));
+            searchLimit=milliseconds;timer.Restart();visits=0;
+            acceptRoute=p=>{
+                if(known.Add(String.Join(",",p)))result.Add(p);
+                return result.Count>=count;
+            };
+            try{
+                foreach(int start in Enumerable.Range(0,used.Length).Where(i=>(g.flags[i]&2)!=0))
+                    if(Search(start))break;
+            }catch(TimeoutException){}
+        }
+        return result.ToArray();
+    }
+    public int[][] DestinationRoutes(){
+        var result=new List<int[]>();
+        foreach(int start in Enumerable.Range(0,used.Length).Where(i=>(g.flags[i]&2)!=0)){
+            var previous=Enumerable.Repeat(-1,used.Length).ToArray();
+            previous[start]=start;
+            var queue=new Queue<int>();queue.Enqueue(start);
+            while(queue.Count>0){
+                int node=queue.Dequeue();
+                if(node!=start&&(g.flags[node]&1)!=0){
+                    var route=new List<int>{node};
+                    while(node!=start){node=previous[node];route.Add(node);}
+                    route.Reverse();result.Add(route.ToArray());
+                    continue;
+                }
+                foreach(int next in neighbors[node]){
+                    if(previous[next]>=0)continue;
+                    previous[next]=node;queue.Enqueue(next);
+                }
+            }
+        }
+        return result.ToArray();
+    }
+    int searchLimit=4000;
+    bool Search(int node,int firstStep=-1){
+        if((++visits&255)==0){cancel.ThrowIfCancellationRequested();if(timer.ElapsedMilliseconds>searchLimit)throw new TimeoutException("本轮求解超时。");}
         int m=mirror==null?-1:mirror[node];
         if(used[node] || (mirror!=null && (m<0||m>=used.Length||used[m]||m==node)))return false;
         if(m>=0 && ((g.flags[node]&0x200)!=0 || (g.flags[m]&0x100)!=0))return false;
         used[node]=true;if(m>=0)used[m]=true;path.Add(node);
-        if((g.flags[node]&1)!=0){if((m<0||(g.flags[m]&1)!=0) && dotNodes.All(i=>used[i]) && ValidateRegions())return true;}
-        else foreach(int next in neighbors[node])if((m<0||neighbors[m].Contains(mirror[next])) && Search(next))return true;
+        if((g.flags[node]&1)!=0){
+            if((requiredEnd<0||node==requiredEnd)&&(m<0||(g.flags[m]&1)!=0)
+                &&dotNodes.All(i=>used[i])&&ValidateRegions()
+                &&(acceptRoute==null||acceptRoute(path.ToArray())))return true;
+        }else foreach(int next in neighbors[node])
+            if((firstStep<0||firstStep==next)&&(m<0||neighbors[m].Contains(mirror[next]))&&Search(next))return true;
         path.RemoveAt(path.Count-1);used[node]=false;if(m>=0)used[m]=false;return false;
     }
     static long Pair(int a,int b){return ((long)Math.Min(a,b)<<32)|(uint)Math.Max(a,b);}
@@ -100,7 +184,7 @@ public sealed class PuzzleSearch {
         return Pack(remaining,pieces,0);
     }
     bool Pack(HashSet<int> free,List<List<int[]>> pieces,int p){
-        cancel.ThrowIfCancellationRequested();if(timer.ElapsedMilliseconds>4000)throw new TimeoutException("本轮求解超时。");
+        cancel.ThrowIfCancellationRequested();if(timer.ElapsedMilliseconds>searchLimit)throw new TimeoutException("本轮求解超时。");
         if(p==pieces.Count)return free.Count==0;
         for(int y=0;y<h-1;y++)for(int x=0;x<cols;x++)foreach(var variant in pieces[p]){
             var use=new List<int>();foreach(int q in variant){int xx=x+q%32,yy=y+q/32;if(g.cyl!=0)xx%=cols;if(xx>=cols||yy>=h-1)break;int cell=yy*cols+xx;if(!free.Contains(cell)||use.Contains(cell))break;use.Add(cell);}

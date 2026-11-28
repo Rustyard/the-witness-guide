@@ -10,7 +10,9 @@ using System.Web.Script.Serialization;
 
 namespace IslandGuide {
 public sealed class Item {
-    public int id, group, owner; public float[][] surface, code; public int[][] solutions; public string tip;
+    public int id, group, owner; public float[][] surface, code; public int[][] solutions,alternativeRoutes; public string tip;
+    public bool alternateControl;
+    public uint alternateGraph;
     public string kind,name,area,zh,viewSource;
     public string Title{get{return String.IsNullOrEmpty(zh)?name:zh;}}
     public float[] pos,view;
@@ -67,9 +69,30 @@ public struct Camera {
 public sealed class Game:IDisposable {
     [DllImport("kernel32",SetLastError=true)] static extern IntPtr OpenProcess(int access,bool inherit,int pid);
     [DllImport("kernel32",SetLastError=true)] static extern bool ReadProcessMemory(IntPtr h,IntPtr a,byte[] buf,IntPtr size,out IntPtr count);
+    [DllImport("kernel32",SetLastError=true)] static extern bool WriteProcessMemory(IntPtr h,IntPtr a,byte[] buf,IntPtr size,out IntPtr count);
     [DllImport("kernel32")] static extern bool CloseHandle(IntPtr h);
     const string Fingerprint="8D672D444DF6A6DF7130F25A517BDAB1AF92731FE2138DC5B324D519561D55A5";
     public Process Process; public long Base; IntPtr handle;
+    IntPtr movementHandle;
+    const int CameraMode=0x62d5b8, FlySpeed=0x62d25c, CameraPosition=0x6304c0, PlayerId=0x1e465;
+    static readonly int[] RunningValues={0x61ff1c,0x62d26c,0x62d270};
+    float[] normalRunning;
+    float normalFlySpeed;
+    byte[] flightStart;
+    long flightManager;
+    int flightGeneration;
+    LandingAttempt landing;
+    sealed class LandingAttempt {
+        public byte[] Eye;
+        public V Spawn, Previous;
+        public readonly Stopwatch Clock=Stopwatch.StartNew();
+        public long StableSince;
+        public bool Moved;
+    }
+    public enum LandingResult { Waiting, Landed, Recovered }
+    public bool Landing {get{return landing!=null;}}
+    public bool Flying {get;private set;}
+    public bool FastRunning {get{return normalRunning!=null;}}
     public long Table,Manager,Gesture; public int Generation{get;private set;}
     public int Active {get;private set;}
     public static Game Open(Process p) {
@@ -81,7 +104,130 @@ public sealed class Game:IDisposable {
         if(h==IntPtr.Zero)throw new IOException("无法只读连接游戏。");
         return new Game{Process=p,Base=m.BaseAddress.ToInt64(),handle=h,Active=-1};
     }
-    public void Dispose(){if(handle!=IntPtr.Zero){CloseHandle(handle);handle=IntPtr.Zero;}if(Process!=null)Process.Dispose();}
+    public void Dispose(){
+        if(movementHandle!=IntPtr.Zero){
+            try{if(!Process.HasExited)StopMovement();}
+            catch(IOException){}
+            finally{CloseHandle(movementHandle);movementHandle=IntPtr.Zero;}
+        }
+        if(handle!=IntPtr.Zero){CloseHandle(handle);handle=IntPtr.Zero;}
+        if(Process!=null)Process.Dispose();
+    }
+    void WriteMovement(long address,byte[] bytes){
+        if(movementHandle==IntPtr.Zero){
+            // Request write access only after the player enables a movement feature.
+            movementHandle=OpenProcess(0x20|0x8,false,Process.Id);
+            if(movementHandle==IntPtr.Zero)throw new IOException("无法开启移动辅助，游戏进程拒绝写入。");
+        }
+        IntPtr written;
+        if(!WriteProcessMemory(movementHandle,(IntPtr)address,bytes,(IntPtr)bytes.Length,out written)||written.ToInt64()!=bytes.Length)
+            throw new IOException("移动辅助写入失败。");
+    }
+    public void SetFlying(bool enabled,bool landHere){
+        if(Flying==enabled)return;
+        int cameraMode=Int(Base+CameraMode);
+        if(enabled){
+            if(cameraMode!=0)throw new IOException("请先返回普通行走视角，再开启穿墙飞行。");
+            flightStart=Bytes(PlayerPosition(),12);
+            flightManager=Manager;flightGeneration=Generation;
+            normalFlySpeed=ReadMovementValue(FlySpeed);
+            WriteMovement(Base+FlySpeed,BitConverter.GetBytes(6f));
+            try{WriteMovement(Base+CameraMode,new byte[]{1});}
+            catch(IOException){WriteMovement(Base+FlySpeed,BitConverter.GetBytes(normalFlySpeed));throw;}
+            Flying=true;
+            return;
+        }
+        if(landHere&&landing!=null){RecoverFlight();return;}
+        if(landHere&&cameraMode==1){
+            BeginLanding();
+            return;
+        }
+        if(!landHere&&landing!=null&&SameFlightScene())WriteMovement(PlayerPosition(),flightStart);
+        if(cameraMode==1)WriteMovement(Base+CameraMode,new byte[]{0});
+        FinishFlight();
+    }
+    long PlayerPosition(){
+        long player=Entity(PlayerId);
+        if(player==0)throw new IOException("角色正在加载，请稍后再试。");
+        return player+0x24;
+    }
+    bool SameFlightScene(){return flightStart!=null&&Manager==flightManager&&Generation==flightGeneration;}
+    void FinishFlight(){
+        if(Float(Base+FlySpeed)==6f)WriteMovement(Base+FlySpeed,BitConverter.GetBytes(normalFlySpeed));
+        Flying=false;landing=null;flightStart=null;
+    }
+    void BeginLanding(){
+        var eye=Bytes(Base+CameraPosition,12);
+        V view=V.From(eye,0);
+        if(!(Math.Abs(view.X)<10000&&Math.Abs(view.Y)<10000&&Math.Abs(view.Z)<10000))
+            throw new IOException("无法确认当前落点，请移动到地面上方再试。");
+        var start=(byte[])eye.Clone();
+        // Let the game's collision and gravity place feet on the surface below the view.
+        Buffer.BlockCopy(BitConverter.GetBytes((float)view.Z+.25f),0,start,8,4);
+        long player=PlayerPosition();
+        WriteMovement(player,start);
+        try{WriteMovement(Base+CameraMode,new byte[]{0});}
+        catch(IOException){WriteMovement(player,flightStart);throw;}
+        landing=new LandingAttempt{Eye=eye,Spawn=V.From(start,0),Previous=V.From(start,0)};
+    }
+    public LandingResult CheckLanding(){
+        if(landing==null)return LandingResult.Waiting;
+        long elapsed=landing.Clock.ElapsedMilliseconds;
+        V pos=V.From(Bytes(PlayerPosition(),12),0);
+        V drift=pos-landing.Spawn;
+        if(!(Math.Abs(drift.X)<1.2&&Math.Abs(drift.Y)<1.2&&drift.Z> -5.5&&drift.Z<.65)||elapsed>1800){
+            RecoverFlight();return LandingResult.Recovered;
+        }
+        if(drift.Length>.08)landing.Moved=true;
+        if((pos-landing.Previous).Length>.02)landing.StableSince=elapsed;
+        landing.Previous=pos;
+        if(landing.Moved&&elapsed>=550&&elapsed-landing.StableSince>=280){
+            FinishFlight();return LandingResult.Landed;
+        }
+        return LandingResult.Waiting;
+    }
+    void RecoverFlight(){
+        if(!SameFlightScene()){FinishFlight();return;}
+        WriteMovement(Base+CameraMode,new byte[]{1});
+        WriteMovement(PlayerPosition(),flightStart);
+        WriteMovement(Base+CameraPosition,landing.Eye);
+        landing=null;
+    }
+    public void ReturnToFlightStart(){
+        if(!Flying||!SameFlightScene())return;
+        WriteMovement(PlayerPosition(),flightStart);
+        if(Int(Base+CameraMode)==1)WriteMovement(Base+CameraMode,new byte[]{0});
+        FinishFlight();
+    }
+    float ReadMovementValue(int offset){
+        float value=Float(Base+offset);
+        if(!(value>0&&value<1000))throw new IOException("游戏尚未初始化移动参数。");
+        return value;
+    }
+    public void SetFastRunning(bool enabled){
+        if(FastRunning==enabled)return;
+        if(!enabled){
+            for(int i=0;i<RunningValues.Length;i++)
+                if(Float(Base+RunningValues[i])==normalRunning[i]*2)
+                    WriteMovement(Base+RunningValues[i],BitConverter.GetBytes(normalRunning[i]));
+            normalRunning=null;
+            return;
+        }
+        var baseline=RunningValues.Select(ReadMovementValue).ToArray();
+        int count=0;
+        try{
+            for(;count<RunningValues.Length;count++)
+                WriteMovement(Base+RunningValues[count],BitConverter.GetBytes(baseline[count]*2));
+        }catch(IOException){
+            for(int i=0;i<count;i++)WriteMovement(Base+RunningValues[i],BitConverter.GetBytes(baseline[i]));
+            throw;
+        }
+        normalRunning=baseline;
+    }
+    public void StopMovement(){
+        try{SetFlying(false,false);}
+        finally{SetFastRunning(false);}
+    }
     public byte[] Bytes(long at,int n){
         if(at<65536 || n<0 || n>655360)throw new IOException("游戏正在切换场景。");
         byte[] buf=new byte[n]; IntPtr got;

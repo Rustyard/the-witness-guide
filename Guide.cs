@@ -13,11 +13,14 @@ sealed class Guide:Form{
     readonly Item[] all=Catalog.Load();readonly Dictionary<int,Item> byId;
     Dictionary<int,bool?> status=new Dictionary<int,bool?>();
     readonly Overlay hud=new Overlay(); readonly System.Windows.Forms.Timer clock=new System.Windows.Forms.Timer{Interval=30};
-    readonly Label message=new Label(); readonly Button listButton=new Button(); readonly bool[] keys=new bool[3];
-    readonly bool[] registered=new bool[3],pending=new bool[3];bool shortcutsActive;
+    readonly Label message=new Label(); readonly Button listButton=new Button();
+    readonly Label movementMessage=new Label();
+    readonly bool[] keys=new bool[6],registered=new bool[6],pending=new bool[6];bool shortcutsActive;
+    string movementFeedback="";long movementUntil;
     Game game; IntPtr window; long manager; long lastAttach,lastSync;int mode,generation;
     Item target,pinned; int variant;PanelGraph graph; int[] path;string notice="",answerLabel="";long until;bool tracking,automatic; long nextScan;
-    sealed class Answer{public PanelGraph graph;public int[] path;public string message;}
+    sealed class Answer{public PanelGraph graph;public int[][] paths;public string message;}
+    int[][] runtimeAlternatives;
     static readonly int[][] choiceRows={new[]{0xc80,0xca1,0xcb9},new[]{0xc22,0xc59,0xc68}};
     CancellationTokenSource cancel;Task<Answer> search;ListForm list;Item answerBoard,filmAnswer;PanelGraph answerGraph;
     readonly Item[] films;
@@ -25,24 +28,26 @@ sealed class Guide:Form{
     public Guide(){
         byId=all.ToDictionary(x=>x.id);
         films=all.Where(x=>x.kind=="film").ToArray();
-        Text="见证者 · 岛屿解题助手";Size=new Size(510,235);MinimumSize=Size;StartPosition=FormStartPosition.CenterScreen;
+        Text="见证者 · 岛屿解题助手";Size=new Size(510,275);MinimumSize=Size;StartPosition=FormStartPosition.CenterScreen;
         Font=new Font("Microsoft YaHei UI",10);hud.Font=Font;
         var title=new Label{Text="岛屿解题助手",Font=new Font(Font.FontFamily,17,FontStyle.Bold),AutoSize=true,Location=new Point(18,15)};
         message.SetBounds(20,57,455,35);message.Text="正在查找游戏窗口…";
         var how=new Label{Text="F8  切换自动 / 指定      F7  切换路线      F9  指定目标",Location=new Point(20,98),AutoSize=true};
-        listButton.Text="查看收集清单";listButton.SetBounds(20,135,145,33);listButton.Click+=(s,e)=>OpenList();
-        Controls.AddRange(new Control[]{title,message,how,listButton});
+        movementMessage.SetBounds(20,128,455,35);
+        UpdateMovementMessage();
+        listButton.Text="查看收集清单";listButton.SetBounds(20,171,145,33);listButton.Click+=(s,e)=>OpenList();
+        Controls.AddRange(new Control[]{title,message,how,movementMessage,listButton});
         clock.Tick+=(s,e)=>Tick();clock.Start();
         FormClosed+=(s,e)=>{clock.Stop();SetShortcuts(false);Reset();hud.Dispose();if(list!=null)list.Dispose();if(game!=null)game.Dispose();};
     }
-    void Reset(){if(cancel!=null){cancel.Cancel();cancel.Dispose();cancel=null;}search=null;graph=null;answerGraph=null;answerBoard=null;filmAnswer=null;path=null;target=null;tracking=false;notice="";answerLabel="";hud.Hide();}
+    void Reset(){if(cancel!=null){cancel.Cancel();cancel.Dispose();cancel=null;}search=null;graph=null;answerGraph=null;answerBoard=null;filmAnswer=null;path=null;runtimeAlternatives=null;target=null;tracking=false;notice="";answerLabel="";hud.Hide();}
     void Say(string msg){notice=msg;until=Now+2600;}
-    void Detach(){SetShortcuts(false);Reset();if(game!=null)game.Dispose();game=null;window=IntPtr.Zero;status.Clear();manager=0;pinned=null;}
+    void Detach(){SetShortcuts(false);Reset();if(game!=null)game.Dispose();game=null;window=IntPtr.Zero;status.Clear();manager=0;pinned=null;UpdateMovementMessage();}
     void SetShortcuts(bool active){
         if(shortcutsActive==active)return;
         shortcutsActive=active;
-        for(int k=0;k<3;k++){
-            if(active)registered[k]=Windows.RegisterHotKey(Handle,k+1,0x4000,(uint)(0x76+k));
+        for(int k=0;k<keys.Length;k++){
+            if(active)registered[k]=Windows.RegisterHotKey(Handle,k+1,k==5?0x4002u:0x4000u,(uint)(k==5?0x79:0x76+k));
             else if(registered[k]){Windows.UnregisterHotKey(Handle,k+1);registered[k]=false;}
             pending[k]=false;keys[k]=false;
         }
@@ -50,7 +55,7 @@ sealed class Guide:Form{
     protected override void WndProc(ref Message m){
         if(m.Msg==0x312){
             int k=m.WParam.ToInt32()-1;
-            if(k>=0&&k<3&&shortcutsActive&&game!=null &&
+            if(k>=0&&k<keys.Length&&shortcutsActive&&game!=null &&
                (Windows.BelongsTo(Windows.GetForegroundWindow(),game.Process.Id)||list!=null&&!list.IsDisposed&&list.ContainsFocus))pending[k]=true;
             return;
         }
@@ -73,14 +78,24 @@ sealed class Guide:Form{
             if(focused)window=foreground;
             bool onList=list!=null&&!list.IsDisposed&&list.ContainsFocus;
             SetShortcuts(focused||onList);
-            var press=new bool[3];
-            for(int k=0;k<3;k++){
-                bool down=shortcutsActive&&!registered[k]&&Windows.GetAsyncKeyState(0x76+k)<0;
+            var press=new bool[keys.Length];
+            bool ctrl=Windows.GetAsyncKeyState(0x11)<0;
+            for(int k=0;k<keys.Length;k++){
+                bool down=shortcutsActive&&!registered[k]&&(k==5?ctrl:k!=3||!ctrl)
+                    && Windows.GetAsyncKeyState(k==5?0x79:0x76+k)<0;
                 press[k]=pending[k]||down&&!keys[k];pending[k]=false;keys[k]=down;
             }
             if(press[2]&&(focused||onList)){if(onList)list.Close();else OpenList();return;}
             game.Refresh();
-            if(manager!=game.Manager||generation!=game.Generation){Reset();manager=game.Manager;generation=game.Generation;status.Clear();pinned=null;lastSync=0;}
+            if(manager!=game.Manager||generation!=game.Generation){
+                game.StopMovement();UpdateMovementMessage();
+                Reset();manager=game.Manager;generation=game.Generation;status.Clear();pinned=null;lastSync=0;
+            }
+            if(game.Landing){
+                var landing=game.CheckLanding();
+                if(landing==Game.LandingResult.Landed)ShowMovementFeedback("已落地 · 穿墙关闭");
+                if(landing==Game.LandingResult.Recovered)ShowMovementFeedback("附近未能安全落地 · 已恢复飞行 · Ctrl+F10 可返回起点");
+            }
             mode=game.Int(game.Base+0x62d5c4);
             if(lastSync==0 || Now-lastSync>2500 && (list!=null&&!list.IsDisposed&&list.Visible)){Sync();}
             message.Text=automatic?"自动提示 · F8 切换为指定目标":"指定目标 · F9 选题，F8 切换为自动提示";
@@ -89,6 +104,7 @@ sealed class Guide:Form{
             }
             var bounds=Windows.Client(window);if(bounds.Width<64||bounds.Height<64){Reset();return;}
             if(hud.Bounds!=bounds)hud.Bounds=bounds;var camera=game.View();
+            if(press[3]||press[4]||press[5])ToggleMovement(press[3],press[4],press[5]);
             if(press[1]){
                 automatic=!automatic;Reset();nextScan=0;
                 if(!automatic&&pinned==null)Say("指定目标模式 · 按 F9 选择谜题");
@@ -103,14 +119,19 @@ sealed class Guide:Form{
                 nextScan=Now+100;
                 Select(camera,bounds.Size);
             }
-            if(press[0]&&target!=null&&!tracking){variant++;SetPath();}
+            if(press[0]&&target!=null&&!tracking){
+                variant++;
+                if(runtimeAlternatives!=null)ShowRuntimeRoute();
+                else SetPath();
+            }
             if(search!=null&&search.IsCompleted){try{
                 var answer=search.GetAwaiter().GetResult();
                 if(automatic && answer.graph!=null && !AutomaticHint(byId[answer.graph.id])){Reset();nextScan=0;return;}
                 if(target.variable && answer.graph!=null&&!answer.graph.Same(PanelGraph.Read(game,answer.graph.id))){Reset();nextScan=0;return;}
-                path=answer.path;answerLabel=answer.message;
-                if(answer.graph!=null && answer.graph.id!=target.id){answerBoard=byId[answer.graph.id];answerGraph=answer.graph;answerLabel="请画"+answerBoard.Title;}
-                if(target.id==0xc09&&path!=null)answerLabel+=" · 记住地图上两个圆点的位置";
+                answerLabel=answer.message;
+                if(answer.graph!=null && answer.graph.id!=target.id){answerBoard=byId[answer.graph.id];answerGraph=answer.graph;}
+                runtimeAlternatives=answer.paths;
+                if(runtimeAlternatives!=null)ShowRuntimeRoute();
             }catch(Exception e){answerLabel=e.Message;}search=null;}
             Draw(camera,bounds.Size);
         }catch(Exception e){
@@ -119,6 +140,33 @@ sealed class Guide:Form{
             if(status.Count>0){status=new Dictionary<int,bool?>();if(list!=null&&!list.IsDisposed)list.UpdateStatus(status);}
             if(game!=null && game.Process.HasExited)Detach();
         }
+    }
+    void ToggleMovement(bool fly,bool run,bool returnToStart){
+        try{
+            if(returnToStart&&game.Flying){
+                game.ReturnToFlightStart();
+                ShowMovementFeedback("已返回穿墙起点");
+            }else if(fly){
+                if(!game.Flying&&mode!=2)throw new IOException("请先退出解谜视角，再开启穿墙飞行。");
+                bool cancelling=game.Landing;
+                game.SetFlying(!game.Flying,true);
+                if(game.Landing)ShowMovementFeedback("正在尝试落地 · 请松开移动键 · F10 可取消");
+                else ShowMovementFeedback(cancelling?"已取消落地，继续飞行":"穿墙飞行开启 · Ctrl+F10 返回起点");
+            }
+            if(run){
+                game.SetFastRunning(!game.FastRunning);
+                ShowMovementFeedback(game.FastRunning?"加速跑步 2 倍":"加速跑步关闭");
+            }
+        }catch(IOException e){ShowMovementFeedback(e.Message);}
+    }
+    void ShowMovementFeedback(string text){
+        movementFeedback=text;
+        movementUntil=Now+2200;
+        UpdateMovementMessage();
+    }
+    void UpdateMovementMessage(){
+        movementMessage.Text=(game!=null&&game.Landing?"F10  尝试落地中":game!=null&&game.Flying?"F10  穿墙飞行开启":"F10  穿墙飞行关闭")
+            +"     "+(game!=null&&game.FastRunning?"F11  加速跑步 2 倍":"F11  加速跑步关闭");
     }
     bool NeedsHint(Item item){
         // The theater input is shared by all six films, each with its own completion flag.
@@ -130,7 +178,8 @@ sealed class Guide:Form{
     }
     static bool HasAlternatives(Item item){
         if(item.variable||item.kind!="panel")return false;
-        return (item.solutions!=null&&item.solutions.Length>1)
+        return item.id==0x34d96 || (item.alternateControl&&item.alternativeRoutes!=null&&item.alternativeRoutes.Length>0)
+            || (item.solutions!=null&&item.solutions.Length>1)
             || (item.routes!=null&&item.routes.Length>1)
             || (item.floorRoutes!=null&&item.floorRoutes.Length>1);
     }
@@ -216,15 +265,16 @@ sealed class Guide:Form{
         }
         if(i==target){
             if(tracking==(navigation||i.kind=="ep")){
-                if(tracking || graph!=null&&!i.variable)return;
+                if(tracking || graph!=null&&!i.variable&&i.id!=0x34d96)return;
                 try{
                     var layout=PanelGraph.Read(game,i.id);
                     if(graph!=null&&graph.Same(layout)&&(answerBoard==null||answerGraph.Same(PanelGraph.Read(game,answerBoard.id))))return;
                 }catch(IOException){if(graph==null)return;}
             }
         }
+        int previousVariant=i==target&&i.id==0x34d96?variant:0;
         Reset();
-        target=i;tracking=navigation||i.kind=="ep";variant=0;
+        target=i;tracking=navigation||i.kind=="ep";variant=previousVariant;
         if(tracking)return;
         try{graph=PanelGraph.Read(game,i.id);}catch(IOException){graph=null;}
         SetPath();
@@ -235,6 +285,16 @@ sealed class Guide:Form{
         return (graph.flags[seq[0]]&2)!=0 &&(graph.flags[seq.Last()]&1)!=0 && Enumerable.Range(1,seq.Length-1).All(i=>edges.Contains(Edge(seq[i-1],seq[i])));
     }
     static long Edge(int a,int b){return ((long)Math.Min(a,b)<<32)|(uint)Math.Max(a,b);}
+    void ShowRuntimeRoute(){
+        variant%=runtimeAlternatives.Length;path=runtimeAlternatives[variant];
+        answerLabel=answerBoard==null?"本轮实时解":"请画"+answerBoard.Title;
+        if(runtimeAlternatives.Length>1)answerLabel+=String.Format(" · 路线 {0}/{1} · F7 切换",variant+1,runtimeAlternatives.Length);
+        if(target.id==0xc09)answerLabel+=" · 记住地图上两个圆点的位置";
+    }
+    string ExitLabel(int node){
+        float x=graph.xy[2*node],y=graph.xy[2*node+1];
+        return (y>.66?"上":y<.34?"下":"")+(x>.66?"右":x<.34?"左":"中")+"出口";
+    }
     void SetPath(){
         if(cancel!=null){cancel.Cancel();cancel.Dispose();cancel=null;}search=null;path=null;answerBoard=null;answerGraph=null;filmAnswer=null;
         if(target.name.EndsWith(" Timer")){answerLabel="完成唱片挑战后，游戏会一并计入三个计时器。";return;}
@@ -244,15 +304,39 @@ sealed class Guide:Form{
             if(remaining.Length==0)return;
             variant%=remaining.Length;filmAnswer=remaining[variant];answerLabel="影片图案 · "+filmAnswer.Title;return;
         }
-        var valid=target.solutions==null?new int[0][]:target.solutions.Where(Valid).ToArray();
+        if(target.id==0x34d96){
+            if(graph==null){answerLabel="等待船只航线图加载。";return;}
+            var ports=new PuzzleSearch(graph,CancellationToken.None).DestinationRoutes();
+            if(ports.Length==0){answerLabel="当前船位暂无可航行的码头。";return;}
+            variant%=ports.Length;path=ports[variant];
+            answerLabel=String.Format("可达码头 {0}/{1} · F7 切换",variant+1,ports.Length);
+            return;
+        }
+        var known=target.solutions??new int[0][];
+        var additional=graph!=null&&graph.RouteSignature()==target.alternateGraph
+            ?target.alternativeRoutes??new int[0][]:new int[0][];
+        var valid=known.Concat(additional).Where(Valid).ToArray();
         if(valid.Length>0){variant%=valid.Length;path=valid[variant];answerLabel=valid.Length>1?String.Format("路线 {0}/{1} · F7 切换",variant+1,valid.Length):"完整路线";
+            if(additional.Contains(path))answerLabel+=" · 规则推导";
             if(valid.Select(s=>s.Last()).Distinct().Count()>1){
-                int end=path.Last();float x=graph.xy[2*end],y=graph.xy[2*end+1];
-                answerLabel+=" · "+(y>.66?"上":y<.34?"下":"")+(x>.66?"右":x<.34?"左":"中")+"出口";
+                int end=path.Last();float y=graph.xy[2*end+1];
+                answerLabel+=" · "+ExitLabel(end);
                 if(target.id==0x17cc4)answerLabel+=y>.5?" · 电梯上行":" · 电梯下行";
                 if(target.id==50035 && end==39)answerLabel+=" · 花坛环境谜题";
-            }return;}
-        if(target.routes!=null&&target.routes.Length>0&&target.area!="终局挑战"){variant%=target.routes.Length;answerLabel="原版记录路线";return;}
+            }
+            if(target.id==0x34c7f)answerLabel+=" · 船速 "+Enumerable.Range(0,graph.flags.Length).Count(n=>(graph.flags[n]&1)!=0&&graph.xy[2*n+1]<graph.xy[2*path.Last()+1]);
+            if(target.id==0x181f5){
+                int a=path[0]*2,b=path[1]*2;
+                double angle=(graph.xy[a]-.5)*(graph.xy[b+1]-graph.xy[a+1])-(graph.xy[a+1]-.5)*(graph.xy[b]-graph.xy[a]);
+                answerLabel+=angle>0?" · 逆时针":" · 顺时针";
+            }
+            return;
+        }
+        if(target.routes!=null&&target.routes.Length>0&&target.area!="终局挑战"){
+            variant%=target.routes.Length;
+            answerLabel=target.routes.Length>1?String.Format("原版路线 {0}/{1} · F7 切换",variant+1,target.routes.Length):"原版记录路线";
+            return;
+        }
         if(graph==null){answerLabel="此面板尚无可读取的画线题面。";return;}
         if(target.area!="终局挑战" && (graph.style&0x20000000)!=0 && graph.seq.Length==0){answerLabel="此题需要特定场景解法，暂无已核对路线。";return;}
         var boards=new List<PanelGraph>{graph};
@@ -264,7 +348,14 @@ sealed class Guide:Form{
             bool timedOut=false;
             foreach(var board in boards){
                 token.ThrowIfCancellationRequested();
-                try{var solution=new PuzzleSearch(board,token).Solve();if(solution!=null)return new Answer{graph=board,path=solution,message="本轮实时解"};}
+                try{
+                    var solution=new PuzzleSearch(board,token).Solve();
+                    if(solution!=null){
+                        var paths=new[]{solution};
+                        if(board.seq.Length==0)paths=paths.Concat(new PuzzleSearch(board,token).FindRoutes(3,250,paths,false)).ToArray();
+                        return new Answer{graph=board,paths=paths};
+                    }
+                }
                 catch(TimeoutException){timedOut=true;}
             }
             return new Answer{message=timedOut?"本轮求解超时，可按 F8 关闭后重试。":"当前题面没有找到满足规则的路线。"};
@@ -272,7 +363,7 @@ sealed class Guide:Form{
     }
     void Draw(Camera cam,Size size){
         hud.Lines.Clear();hud.Marker=null;hud.Caption="";
-        if(target==null){if(Now<until)hud.Caption=notice;else{hud.Hide();return;}}
+        if(target==null){if(Now<until)hud.Caption=notice;}
         else if(tracking){
             var navigation=target;
             bool standing=navigation.view!=null&&(V.At(navigation.view)-cam.Eye).Length<3;
@@ -307,10 +398,14 @@ sealed class Guide:Form{
                     DrawUV(cam,size,pose,board,drawingGraph,path.Select(i=>drawingGraph.sym[i]).Select(i=>new[]{drawingGraph.xy[i*2],drawingGraph.xy[i*2+1]}).ToArray(),true);
             }
         else if(target.routes!=null&&target.routes.Length>0 && !target.variable){
-                var row=target.routes[variant%target.routes.Length];var own=game.Transform(game.Entity(target.id));
+                int recorded=path==null||target.nodes==null?-1:Array.FindIndex(target.nodes,
+                    route=>route.Length>0&&route.Select(edge=>edge[0]).Concat(new[]{route.Last()[1]}).SequenceEqual(path));
+                var row=target.routes[recorded>=0?recorded:variant%target.routes.Length];var own=game.Transform(game.Entity(target.id));
                 for(int j=0;j<row.Length;j++)Line(cam,size,own.Apply(V.At(row[j])),own.Apply(V.At(row[j],3)),j==0,false);
             }
         }
+        if(Now<movementUntil)hud.Caption+=String.IsNullOrEmpty(hud.Caption)?movementFeedback:"\n"+movementFeedback;
+        if(String.IsNullOrEmpty(hud.Caption)){hud.Hide();return;}
         if(!hud.Visible)hud.Show();hud.Invalidate();
     }
     void DrawUV(Camera cam,Size size,Pose pose,Item board,PanelGraph drawingGraph,float[][] uv,bool secondary){
