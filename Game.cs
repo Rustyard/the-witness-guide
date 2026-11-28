@@ -65,6 +65,40 @@ public struct Camera {
         if(!(Math.Abs(u)<16 && Math.Abs(v)<16))return false;
         result=new PointF((float)(u*size.Width),(float)((1-v)*size.Height));return true;
     }
+    public bool ProjectSegment(V a,V b,Size size,out PointF start,out PointF end,out bool startsOnScreen){
+        start=end=PointF.Empty;startsOnScreen=false;
+        V normal=H.Cross(Vt),plane=Corner-Eye;
+        double denominator=plane.Dot(normal),norm=normal.Dot(normal);
+        if(Math.Abs(denominator)<1e-9||norm==0)return false;
+        V p=HomogeneousScreen(a-Eye,plane,normal,denominator,norm);
+        V q=HomogeneousScreen(b-Eye,plane,normal,denominator,norm);
+        double first=0,last=1;
+        // Clip in camera space before dividing by depth, including behind-camera endpoints.
+        if(!ClipPlane(p.Z-.01,q.Z-.01,ref first,ref last)||
+           !ClipPlane(p.X,q.X,ref first,ref last)||
+           !ClipPlane(p.Z-p.X,q.Z-q.X,ref first,ref last)||
+           !ClipPlane(p.Y,q.Y,ref first,ref last)||
+           !ClipPlane(p.Z-p.Y,q.Z-q.Y,ref first,ref last))return false;
+        V delta=q-p;
+        start=Pixels(p+delta*first,size);
+        end=Pixels(p+delta*last,size);
+        startsOnScreen=first==0;
+        return true;
+    }
+    V HomogeneousScreen(V ray,V plane,V normal,double denominator,double norm){
+        double depth=ray.Dot(normal)/denominator;
+        V offset=ray-plane*depth;
+        return new V(offset.Cross(Vt).Dot(normal)/norm,H.Cross(offset).Dot(normal)/norm,depth);
+    }
+    static bool ClipPlane(double a,double b,ref double first,ref double last){
+        if(a<0&&b<0)return false;
+        if(a<0)first=Math.Max(first,a/(a-b));
+        else if(b<0)last=Math.Min(last,a/(a-b));
+        return first<=last;
+    }
+    static PointF Pixels(V p,Size size){
+        return new PointF((float)(p.X/p.Z*size.Width),(float)((1-p.Y/p.Z)*size.Height));
+    }
 }
 public sealed class Game:IDisposable {
     [DllImport("kernel32",SetLastError=true)] static extern IntPtr OpenProcess(int access,bool inherit,int pid);

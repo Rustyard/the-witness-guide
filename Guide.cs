@@ -15,10 +15,13 @@ sealed class Guide:Form{
     readonly Overlay hud=new Overlay(); readonly System.Windows.Forms.Timer clock=new System.Windows.Forms.Timer{Interval=30};
     readonly Label message=new Label(); readonly Button listButton=new Button();
     readonly Label movementMessage=new Label();
-    readonly bool[] keys=new bool[6],registered=new bool[6],pending=new bool[6];bool shortcutsActive;
+    const int ReturnToStartShortcut=5, ToggleHintsShortcut=6;
+    static readonly int[] shortcutKeys={0x76,0x77,0x78,0x79,0x7a,0x79,0x75};
+    readonly bool[] keys=new bool[shortcutKeys.Length],registered=new bool[shortcutKeys.Length],pending=new bool[shortcutKeys.Length];
+    bool shortcutsActive,hintsEnabled=true;
     string movementFeedback="";long movementUntil;
     Game game; IntPtr window; long manager; long lastAttach,lastSync;int mode,generation;
-    Item target,pinned; int variant;PanelGraph graph; int[] path;string notice="",answerLabel="";long until;bool tracking,automatic; long nextScan;
+    Item target,pinned; int variant,lastInteraction=-1;PanelGraph graph; int[] path;string notice="",answerLabel="";long until;bool tracking,automatic,activeHint; long nextScan;
     sealed class Answer{public PanelGraph graph;public int[][] paths;public string message;}
     int[][] runtimeAlternatives;
     static readonly int[][] choiceRows={new[]{0xc80,0xca1,0xcb9},new[]{0xc22,0xc59,0xc68}};
@@ -32,7 +35,7 @@ sealed class Guide:Form{
         Font=new Font("Microsoft YaHei UI",10);hud.Font=Font;
         var title=new Label{Text="岛屿解题助手",Font=new Font(Font.FontFamily,17,FontStyle.Bold),AutoSize=true,Location=new Point(18,15)};
         message.SetBounds(20,57,455,35);message.Text="正在查找游戏窗口…";
-        var how=new Label{Text="F8  切换自动 / 指定      F7  切换路线      F9  指定目标",Location=new Point(20,98),AutoSize=true};
+        var how=new Label{Text="F6  题解开关     F7  路线     F8  模式     F9  清单",Location=new Point(20,98),AutoSize=true};
         movementMessage.SetBounds(20,128,455,35);
         UpdateMovementMessage();
         listButton.Text="查看收集清单";listButton.SetBounds(20,171,145,33);listButton.Click+=(s,e)=>OpenList();
@@ -40,14 +43,14 @@ sealed class Guide:Form{
         clock.Tick+=(s,e)=>Tick();clock.Start();
         FormClosed+=(s,e)=>{clock.Stop();SetShortcuts(false);Reset();hud.Dispose();if(list!=null)list.Dispose();if(game!=null)game.Dispose();};
     }
-    void Reset(){if(cancel!=null){cancel.Cancel();cancel.Dispose();cancel=null;}search=null;graph=null;answerGraph=null;answerBoard=null;filmAnswer=null;path=null;runtimeAlternatives=null;target=null;tracking=false;notice="";answerLabel="";hud.Hide();}
+    void Reset(){if(cancel!=null){cancel.Cancel();cancel.Dispose();cancel=null;}search=null;graph=null;answerGraph=null;answerBoard=null;filmAnswer=null;path=null;runtimeAlternatives=null;target=null;tracking=activeHint=false;notice="";answerLabel="";hud.Hide();}
     void Say(string msg){notice=msg;until=Now+2600;}
     void Detach(){SetShortcuts(false);Reset();if(game!=null)game.Dispose();game=null;window=IntPtr.Zero;status.Clear();manager=0;pinned=null;UpdateMovementMessage();}
     void SetShortcuts(bool active){
         if(shortcutsActive==active)return;
         shortcutsActive=active;
         for(int k=0;k<keys.Length;k++){
-            if(active)registered[k]=Windows.RegisterHotKey(Handle,k+1,k==5?0x4002u:0x4000u,(uint)(k==5?0x79:0x76+k));
+            if(active)registered[k]=Windows.RegisterHotKey(Handle,k+1,k==ReturnToStartShortcut?0x4002u:0x4000u,(uint)shortcutKeys[k]);
             else if(registered[k]){Windows.UnregisterHotKey(Handle,k+1);registered[k]=false;}
             pending[k]=false;keys[k]=false;
         }
@@ -81,11 +84,12 @@ sealed class Guide:Form{
             var press=new bool[keys.Length];
             bool ctrl=Windows.GetAsyncKeyState(0x11)<0;
             for(int k=0;k<keys.Length;k++){
-                bool down=shortcutsActive&&!registered[k]&&(k==5?ctrl:k!=3||!ctrl)
-                    && Windows.GetAsyncKeyState(k==5?0x79:0x76+k)<0;
+                bool down=shortcutsActive&&!registered[k]&&(k==ReturnToStartShortcut?ctrl:k!=3||!ctrl)
+                    && Windows.GetAsyncKeyState(shortcutKeys[k])<0;
                 press[k]=pending[k]||down&&!keys[k];pending[k]=false;keys[k]=down;
             }
             if(press[2]&&(focused||onList)){if(onList)list.Close();else OpenList();return;}
+            if(press[ToggleHintsShortcut]&&(focused||onList))ToggleHints();
             game.Refresh();
             if(manager!=game.Manager||generation!=game.Generation){
                 game.StopMovement();UpdateMovementMessage();
@@ -103,15 +107,19 @@ sealed class Guide:Form{
                 if(target!=null||hud.Visible)Reset();return;
             }
             var bounds=Windows.Client(window);if(bounds.Width<64||bounds.Height<64){Reset();return;}
-            if(hud.Bounds!=bounds)hud.Bounds=bounds;var camera=game.View();
-            if(press[3]||press[4]||press[5])ToggleMovement(press[3],press[4],press[5]);
+            if(hud.Bounds!=bounds)hud.Bounds=bounds;
+            if(press[3]||press[4]||press[ReturnToStartShortcut])ToggleMovement(press[3],press[4],press[ReturnToStartShortcut]);
             if(press[1]){
                 automatic=!automatic;Reset();nextScan=0;
                 if(!automatic&&pinned==null)Say("指定目标模式 · 按 F9 选择谜题");
             }
-            // Check the displayed route every tick, including between cursor scans.
-            if(automatic && target!=null && (!AutomaticHint(target)
-                || answerBoard!=null&&!AutomaticHint(answerBoard)
+            if(!hintsEnabled){Draw(default(Camera),bounds.Size);return;}
+            var camera=game.View();
+            // An interaction change takes effect before the next proximity scan.
+            int interaction=mode==2?-1:game.Active;
+            if(interaction!=lastInteraction){lastInteraction=interaction;nextScan=0;}
+            if(!activeHint && target!=null && (!NeedsHint(target)
+                || answerBoard!=null&&!NeedsHint(answerBoard)
                 || filmAnswer!=null&&!NeedsHint(filmAnswer))){
                 Reset();nextScan=0;
             }
@@ -126,7 +134,7 @@ sealed class Guide:Form{
             }
             if(search!=null&&search.IsCompleted){try{
                 var answer=search.GetAwaiter().GetResult();
-                if(automatic && answer.graph!=null && !AutomaticHint(byId[answer.graph.id])){Reset();nextScan=0;return;}
+                if(!activeHint && answer.graph!=null && !NeedsHint(byId[answer.graph.id])){Reset();nextScan=0;return;}
                 if(target.variable && answer.graph!=null&&!answer.graph.Same(PanelGraph.Read(game,answer.graph.id))){Reset();nextScan=0;return;}
                 answerLabel=answer.message;
                 if(answer.graph!=null && answer.graph.id!=target.id){answerBoard=byId[answer.graph.id];answerGraph=answer.graph;}
@@ -140,6 +148,16 @@ sealed class Guide:Form{
             if(status.Count>0){status=new Dictionary<int,bool?>();if(list!=null&&!list.IsDisposed)list.UpdateStatus(status);}
             if(game!=null && game.Process.HasExited)Detach();
         }
+    }
+    void ToggleHints(){
+        hintsEnabled=!hintsEnabled;
+        Reset();
+        nextScan=0;
+    }
+    string ShortcutCaption(){
+        return (automatic?"自动模式":"指定模式")+(hintsEnabled?" · 题解开启":" · 题解关闭")
+            +"\nF6 题解开关　F7 切换路线　F8 切换模式　F9 收集清单"
+            +"\nF10 穿墙 / 落地　Ctrl+F10 返回起点　F11 跑步加速";
     }
     void ToggleMovement(bool fly,bool run,bool returnToStart){
         try{
@@ -183,9 +201,6 @@ sealed class Guide:Form{
             || (item.routes!=null&&item.routes.Length>1)
             || (item.floorRoutes!=null&&item.floorRoutes.Length>1);
     }
-    bool AutomaticHint(Item item){
-        return HasAlternatives(item)?game.Done(item).HasValue:NeedsHint(item);
-    }
     void Sync(){
         var next=new Dictionary<int,bool?>();long managerBefore=game.Manager;
         foreach(var i in all){if(i.kind=="input")continue;try{next[i.id]=game.Done(i);}catch(IOException){next[i.id]=null;}}
@@ -216,7 +231,7 @@ sealed class Guide:Form{
             if((distance<best||distance==best&&range<depth) && NeedsHint(ep)){hit=ep;best=distance;depth=range;}
         }
         foreach(var i in all.Where(x=>x.surface!=null&&x.kind!="film")){
-            if((V.At(i.pos)-cam.Eye).Length>22||!AutomaticHint(i))continue;
+            if((V.At(i.pos)-cam.Eye).Length>22||!NeedsHint(i))continue;
             double score,dist;
             if(!ScreenDistance(i,cam,size,cursor,out score,out dist))continue;
             bool multi=HasAlternatives(i),bestMulti=hit!=null&&HasAlternatives(hit);
@@ -241,29 +256,29 @@ sealed class Guide:Form{
         }
         return !double.IsPositiveInfinity(best);
     }
+    Item InteractionTarget(){
+        if(mode==2||game.Active<0)return null;
+        Item current;
+        if(byId.TryGetValue(game.Active,out current))return current;
+        if(pinned!=null&&pinned.kind=="ep"&&pinned.points.Contains(game.Active))return pinned;
+        if(target!=null&&target.kind=="ep"&&target.points.Contains(game.Active))return target;
+        return all.FirstOrDefault(x=>x.kind=="ep"&&x.points!=null&&x.points.Contains(game.Active));
+    }
     void Select(Camera cam,Size size){
-        Item i=null;
+        Item i=InteractionTarget();
+        bool interacting=i!=null;
         bool navigation=false;
-        if(automatic){
-            if(game.Active>=0){
-                byId.TryGetValue(game.Active,out i);
-                if(i!=null && !AutomaticHint(i))i=null;
-                if(i==null)i=all.FirstOrDefault(x=>x.kind=="ep"&&x.points!=null&&x.points.Contains(game.Active)&&NeedsHint(x));
-            }
-            if(i==null)i=Pick(cam,size);
-        }else if(pinned!=null){
+        if(!interacting&&automatic)i=Pick(cam,size);
+        else if(!interacting&&pinned!=null&&NeedsHint(pinned)){
             i=pinned.kind=="film"?byId[0x815]:pinned;
-            double distance,depth;
-            navigation=i.kind!="panel"&&i.kind!="input"
-                || (game.Active!=i.id && ((V.At(i.pos)-cam.Eye).Length>22
-                    || !ScreenDistance(i,cam,size,new PointF(size.Width*.5f,size.Height*.5f),out distance,out depth)));
+            navigation=i.kind!="panel"&&i.kind!="input";
         }
         if(i==null){
             if(target!=null)Reset();
             if(automatic)Say("自动提示 · 附近暂无可提示的谜题");
             return;
         }
-        if(i==target){
+        if(i==target&&interacting==activeHint){
             if(tracking==(navigation||i.kind=="ep")){
                 if(tracking || graph!=null&&!i.variable&&i.id!=0x34d96)return;
                 try{
@@ -272,9 +287,9 @@ sealed class Guide:Form{
                 }catch(IOException){if(graph==null)return;}
             }
         }
-        int previousVariant=i==target&&i.id==0x34d96?variant:0;
+        int previousVariant=i==target?variant:0;
         Reset();
-        target=i;tracking=navigation||i.kind=="ep";variant=previousVariant;
+        target=i;tracking=navigation||i.kind=="ep";activeHint=interacting;variant=previousVariant;
         if(tracking)return;
         try{graph=PanelGraph.Read(game,i.id);}catch(IOException){graph=null;}
         SetPath();
@@ -300,7 +315,8 @@ sealed class Guide:Form{
         if(target.name.EndsWith(" Timer")){answerLabel="完成唱片挑战后，游戏会一并计入三个计时器。";return;}
         if(target.floorRoutes!=null && target.floorRoutes.Length!=0){variant%=target.floorRoutes.Length;answerLabel="沿地板标线行走"+(target.floorRoutes.Length>1?" · F7 切换出口":"");return;}
         if(target.kind=="input"){
-            var remaining=automatic?films.Where(NeedsHint).ToArray():new[]{pinned};
+            var remaining=!automatic&&pinned!=null&&pinned.kind=="film"&&(activeHint||NeedsHint(pinned))
+                ?new[]{pinned}:activeHint?films:films.Where(NeedsHint).ToArray();
             if(remaining.Length==0)return;
             variant%=remaining.Length;filmAnswer=remaining[variant];answerLabel="影片图案 · "+filmAnswer.Title;return;
         }
@@ -341,7 +357,7 @@ sealed class Guide:Form{
         if(target.area!="终局挑战" && (graph.style&0x20000000)!=0 && graph.seq.Length==0){answerLabel="此题需要特定场景解法，暂无已核对路线。";return;}
         var boards=new List<PanelGraph>{graph};
         var choice=choiceRows.FirstOrDefault(row=>row.Contains(target.id));
-        if(automatic&&choice!=null)foreach(var id in choice.Where(i=>i!=target.id&&NeedsHint(byId[i])))try{boards.Add(PanelGraph.Read(game,id));}catch(IOException){}
+        if(automatic&&!activeHint&&choice!=null)foreach(var id in choice.Where(i=>i!=target.id&&NeedsHint(byId[i])))try{boards.Add(PanelGraph.Read(game,id));}catch(IOException){}
         cancel=new CancellationTokenSource();var token=cancel.Token;
         answerLabel=choice==null?"正在计算当前题面…":"正在核对本排选板…";
         search=Task.Run(()=>{
@@ -363,27 +379,17 @@ sealed class Guide:Form{
     }
     void Draw(Camera cam,Size size){
         hud.Lines.Clear();hud.Marker=null;hud.Caption="";
-        if(target==null){if(Now<until)hud.Caption=notice;}
+        if(!hintsEnabled||target==null){if(hintsEnabled&&Now<until)hud.Caption=notice;}
         else if(tracking){
-            var navigation=target;
-            bool standing=navigation.view!=null&&(V.At(navigation.view)-cam.Eye).Length<3;
-            V loc=V.At(standing?navigation.pos:navigation.view??navigation.pos);var dist=(loc-cam.Eye).Length; PointF p;
-            bool visible=cam.Project(loc,size,out p)&&p.X>=0&&p.Y>=0&&p.X<size.Width&&p.Y<size.Height;
-            if(visible){hud.Marker=p;hud.MarkerText=target.view!=null&&!standing?"观察区":target.kind=="ep"?"图案起点":target.kind=="input"?"放映厅输入板":"目标";}
-            var delta=loc-cam.Eye;
-            var forward=cam.Corner+cam.H*.5+cam.Vt*.5-cam.Eye;
-            double yaw=Math.Atan2(delta.Dot(cam.H)/cam.H.Length,delta.Dot(forward)/forward.Length)*180/Math.PI;
-            string bearing=(Math.Abs(yaw)<8?"正前方":(yaw<0?"向左转 ":"向右转 ")+Math.Abs(yaw).ToString("0")+"°")+" · 高差 "+delta.Z.ToString("+0.0;-0.0;0")+" 米";
-            var label=target.kind=="input"&&!automatic?pinned:target;
-            hud.Caption=label.area+" · "+label.Title+"   "+dist.ToString("0.0")+" 米   "+bearing;
+            DrawNavigation(cam,size);
             if(target.floorRoutes!=null && target.floorRoutes.Length>0)Floor(cam,size,target.floorRoutes[variant%target.floorRoutes.Length]);
             if(target.kind=="ep"){
                 hud.Caption+="\n"+target.tip;
                 PointF start;bool seesStart=cam.Project(V.At(target.pos),size,out start)&&start.X>=0&&start.X<size.Width&&start.Y>=0&&start.Y<size.Height;
-                if(target.recorded && (target.points.Contains(game.Active)||seesStart && (V.At(target.pos)-cam.Eye).Length<65)){
+                if(target.recorded && (activeHint||IsPinnedTarget()||seesStart && (V.At(target.pos)-cam.Eye).Length<65)){
                     if(target.plateRoute)Floor(cam,size,target.pointPos);
                     else{V? prev=null;for(int j=0;j<target.points.Length;j++){long e=game.Entity(target.points[j]);if(e==0){prev=null;continue;}V v=game.Transform(e).Pos;if(prev.HasValue)Line(cam,size,prev.Value,v,j==1,false);prev=v;}}
-                    if(!target.points.Contains(game.Active))hud.Caption+=" · 路线预览，移动视角对齐景物";
+                    if(!activeHint&&hud.Lines.Count>0)hud.Caption+=" · 路线预览，移动视角对齐景物";
                 }
             }
         }else{
@@ -403,10 +409,32 @@ sealed class Guide:Form{
                 var row=target.routes[recorded>=0?recorded:variant%target.routes.Length];var own=game.Transform(game.Entity(target.id));
                 for(int j=0;j<row.Length;j++)Line(cam,size,own.Apply(V.At(row[j])),own.Apply(V.At(row[j],3)),j==0,false);
             }
+            if(!activeHint&&IsPinnedTarget()&&hud.Lines.Count==0){
+                DrawNavigation(cam,size);
+                if(!String.IsNullOrEmpty(answerLabel))hud.Caption+="\n"+answerLabel;
+            }
         }
         if(Now<movementUntil)hud.Caption+=String.IsNullOrEmpty(hud.Caption)?movementFeedback:"\n"+movementFeedback;
-        if(String.IsNullOrEmpty(hud.Caption)){hud.Hide();return;}
+        hud.Caption=ShortcutCaption()+(String.IsNullOrEmpty(hud.Caption)?"":"\n"+hud.Caption);
         if(!hud.Visible)hud.Show();hud.Invalidate();
+    }
+    bool IsPinnedTarget(){
+        return !automatic&&pinned!=null&&target!=null&&(target==pinned||target.kind=="input"&&pinned.kind=="film");
+    }
+    void DrawNavigation(Camera cam,Size size){
+        bool standing=target.view!=null&&(V.At(target.view)-cam.Eye).Length<3;
+        V loc=V.At(standing?target.pos:target.view??target.pos);
+        PointF point;
+        if(cam.Project(loc,size,out point)&&point.X>=0&&point.Y>=0&&point.X<size.Width&&point.Y<size.Height){
+            hud.Marker=point;
+            hud.MarkerText=target.view!=null&&!standing?"观察区":target.kind=="ep"?"图案起点":target.kind=="input"?"放映厅输入板":"目标";
+        }
+        var delta=loc-cam.Eye;
+        var forward=cam.Corner+cam.H*.5+cam.Vt*.5-cam.Eye;
+        double yaw=Math.Atan2(delta.Dot(cam.H)/cam.H.Length,delta.Dot(forward)/forward.Length)*180/Math.PI;
+        string bearing=(Math.Abs(yaw)<8?"正前方":(yaw<0?"向左转 ":"向右转 ")+Math.Abs(yaw).ToString("0")+"°")+" · 高差 "+delta.Z.ToString("+0.0;-0.0;0")+" 米";
+        var label=target.kind=="input"&&IsPinnedTarget()?pinned:target;
+        hud.Caption=label.area+" · "+label.Title+"   "+delta.Length.ToString("0.0")+" 米   "+bearing;
     }
     void DrawUV(Camera cam,Size size,Pose pose,Item board,PanelGraph drawingGraph,float[][] uv,bool secondary){
         for(int j=1;j<uv.Length;j++){
@@ -431,7 +459,9 @@ sealed class Guide:Form{
         for(int j=1;j<positions.Length;j++)Line(cam,size,V.At(positions[j-1]),V.At(positions[j]),j==1,false);
     }
     void Line(Camera cam,Size size,V a,V b,bool first,bool secondary){
-        PointF p,q;if(cam.Project(a,size,out p)&&cam.Project(b,size,out q))hud.Lines.Add(new Stroke{A=p,B=q,first=first,secondary=secondary,arrow=true});
+        PointF p,q;bool startsOnScreen;
+        if(cam.ProjectSegment(a,b,size,out p,out q,out startsOnScreen))
+            hud.Lines.Add(new Stroke{A=p,B=q,first=first&&startsOnScreen,secondary=secondary,arrow=true});
     }
 }
 sealed class ListForm:Form{
